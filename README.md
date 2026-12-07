@@ -117,6 +117,12 @@ python3 food_tracker.py --db my-inventory.sqlite3 list --all
 python3 ocr.py data/synthetic_receipt.png
 ```
 
+## Public source
+
+Repository: https://github.com/ziru123/cs410-food-tracker
+
+A fresh clone was checked on December 7, 2026: all 47 source-package files matched and all 29 functional tests passed. The tutorial has been produced locally; an Illinois MediaSpace viewing link and final course submission are still pending.
+
 ## Course materials
 
 - `docs/final-project-report.txt`: current implementation, evaluation, limitations, and account-continuity note.
