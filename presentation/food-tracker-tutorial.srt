@@ -1,0 +1,238 @@
+1
+00:00:00,000 --> 00:00:05,951
+Food Tracker is a local prototype for turning receipt information into a searchable
+grocery inventory.
+
+2
+00:00:05,951 --> 00:00:11,784
+This tutorial explains the workflow, the text retrieval method, and the evidence
+behind the results.
+
+3
+00:00:11,784 --> 00:00:14,643
+The screenshots come from the tested application.
+
+4
+00:00:14,643 --> 00:00:21,410
+Implementation and documentation were developed with AI assistance, and this
+walkthrough uses synthesized narration.
+
+5
+00:00:22,610 --> 00:00:27,176
+Run Python three, server dot py, dash dash open, from the project folder.
+
+6
+00:00:27,176 --> 00:00:30,554
+The application opens at the local address shown here.
+
+7
+00:00:30,554 --> 00:00:34,995
+You can upload a receipt image, paste text, or try the built-in sample.
+
+8
+00:00:34,995 --> 00:00:38,748
+The sample shown in this tutorial was generated for testing.
+
+9
+00:00:38,748 --> 00:00:43,689
+It is not a real purchase and is not counted as real receipt accuracy evidence.
+
+10
+00:00:44,889 --> 00:00:48,848
+On this Mac, a small Swift helper calls Apple's Vision framework.
+
+11
+00:00:48,848 --> 00:00:54,694
+Python groups recognized fragments by vertical alignment and orders each row from
+left to right.
+
+12
+00:00:54,694 --> 00:01:01,271
+Review the text before continuing, because faint printing, skew, and nearby columns
+can confuse recognition.
+
+13
+00:01:01,271 --> 00:01:06,203
+The project uses the operating system's OCR model; it does not train a new model.
+
+14
+00:01:06,203 --> 00:01:09,857
+Uploaded images are processed locally and deleted afterward.
+
+15
+00:01:11,057 --> 00:01:12,307
+Choose Review items.
+
+16
+00:01:12,307 --> 00:01:17,806
+Each row shows a suggested grocery name, quantity, line price, and optional use-by
+date.
+
+17
+00:01:17,806 --> 00:01:21,556
+The screenshot shows a milk name being edited before saving.
+
+18
+00:01:21,556 --> 00:01:26,118
+Uncheck fees or unwanted items, and use Add a missed item when necessary.
+
+19
+00:01:26,118 --> 00:01:31,180
+Dates must be entered by the user; the application never infers expiration dates.
+
+20
+00:01:31,180 --> 00:01:35,366
+Prices refer to the total for a receipt line, not a price per unit.
+
+21
+00:01:36,566 --> 00:01:39,458
+Save selected items to the local SQLite database.
+
+22
+00:01:39,458 --> 00:01:42,881
+Search ranks up to five active records by text similarity.
+
+23
+00:01:42,881 --> 00:01:49,963
+Marking spinach used removes it from active search, while the history option keeps
+the record available for restoration.
+
+24
+00:01:49,963 --> 00:01:52,442
+Name and date corrections remain editable.
+
+25
+00:01:52,442 --> 00:01:57,871
+The web import workflow also blocks the same normalized receipt text from being saved
+twice.
+
+26
+00:01:57,871 --> 00:02:01,589
+Different OCR text can still evade that simple duplicate check.
+
+27
+00:02:02,789 --> 00:02:12,176
+Grocery suggestions use character three to five gram TF IDF with logarithmic term
+frequency, smoothed inverse document frequency, and cosine similarity.
+
+28
+00:02:12,176 --> 00:02:17,733
+The index is fitted only on a fixed catalog of twenty six grocery items and their
+aliases.
+
+29
+00:02:17,733 --> 00:02:20,204
+Each item receives its best alias score.
+
+30
+00:02:20,204 --> 00:02:23,477
+Exact normalized string matching provides a baseline.
+
+31
+00:02:23,477 --> 00:02:30,331
+Similarity scores are not probabilities, and the small catalog does not cover every
+product or restaurant dish.
+
+32
+00:02:31,531 --> 00:02:34,376
+Twenty nine automated functional tests passed.
+
+33
+00:02:34,376 --> 00:02:43,157
+They exercise parsing, command line use, the HTTP workflow, persistence, corrections,
+rollback, duplicate rejection, and local request checks.
+
+34
+00:02:43,157 --> 00:02:50,639
+A separate smoke test actually ran Apple Vision on the synthetic image and recovered
+all three intended names and prices.
+
+35
+00:02:50,639 --> 00:02:54,040
+Twenty authored queries check lexical inventory search.
+
+36
+00:02:54,040 --> 00:03:00,347
+These easy synthetic checks are useful for regressions, but they do not establish
+real world accuracy.
+
+37
+00:03:01,547 --> 00:03:06,719
+The additional study uses public receipt scans from Jens Walter's CC zero collection.
+
+38
+00:03:06,719 --> 00:03:14,324
+Thirty scored receipts contain one hundred twenty seven positive priced food and
+drink rows, transcribed by AI visual review.
+
+39
+00:03:14,324 --> 00:03:17,184
+The initial pipeline recovered ninety one rows.
+
+40
+00:03:17,184 --> 00:03:24,850
+After fixes for split barcodes and prices, tax codes, weighted lines, and payment
+filters, it recovered one hundred seventeen.
+
+41
+00:03:24,850 --> 00:03:30,204
+Precision became eighty six point seven percent and recall ninety two point one
+percent.
+
+42
+00:03:30,204 --> 00:03:36,167
+Those improved numbers are regression results after inspecting failures, not held out
+performance.
+
+43
+00:03:37,367 --> 00:03:39,252
+The public study is exploratory.
+
+44
+00:03:39,252 --> 00:03:47,382
+Two duplicate purchases and one illegible source were excluded before reviewing OCR
+predictions, and the next indexed receipts were added.
+
+45
+00:03:47,382 --> 00:03:50,151
+Source identifiers and exclusions are recorded.
+
+46
+00:03:50,151 --> 00:03:53,332
+The labels have not received independent human review.
+
+47
+00:03:53,332 --> 00:03:58,340
+This differs from the proposal's planned student collected, manually annotated study.
+
+48
+00:03:58,340 --> 00:04:03,936
+Catalog mapping accuracy and real user search behavior were not measured on these
+public scans.
+
+49
+00:04:03,936 --> 00:04:05,939
+User correction remains essential.
+
+50
+00:04:07,139 --> 00:04:16,997
+The repository includes the application, synthetic fixtures, public receipt source
+manifest, annotation protocol, reproducible evaluator, and detailed results.
+
+51
+00:04:16,997 --> 00:04:20,221
+Run the commands shown here from the project folder.
+
+52
+00:04:20,221 --> 00:04:25,429
+Public evaluation also requires curl and a PDF renderer, as explained in the README.
+
+53
+00:04:25,429 --> 00:04:30,822
+Review the source and the documented limitations before using or presenting the
+system.
+
+54
+00:04:30,822 --> 00:04:38,510
+The main contribution is a working, editable receipt to inventory workflow with
+transparent evaluation and failure analysis.

@@ -10,12 +10,13 @@ Completed:
 - 29 passing functional tests; real OCR smoke test on one synthetic PNG.
 - Public real-receipt evaluation: 30 scored scans, 127 AI-annotated food/drink rows; 117 recovered after parser fixes (post-hoc regression evidence).
 - Updated source package, README, evaluation evidence, and report.
+- Tutorial MP4 and SRT captions published in the GitHub presentation/ folder.
 - Completed 4-minute 40-second narrated screenshot walkthrough MP4, SRT captions, and transcript. All ten scene layouts visually inspected; full audio/video decode completed.
 
 Not completed:
 - Independent human review of the AI visual annotations and the proposed household user study. Public scans are an explicit change of scope, not student-collected receipts.
 
-- Upload of the completed tutorial and a verified Illinois MediaSpace viewing link.
+
 - Final TextData update containing those actual deliverable links and #report.
 - Confirmation that the course staff associate the replacement-account update with the original project and accept the late progress report.
 
@@ -26,8 +27,10 @@ Replacement-account progress report:
 https://textdata.org/submissions/6b16150105a9aea9650a83b4
 Final grading page:
 https://www.coursera.org/learn/cs-410/assignment-submission/pHUCQ/project-code-documentation-and-presentation
-Tutorial hosting:
-https://mediaspace.illinois.edu/
+Tutorial file:
+https://github.com/ziru123/cs410-food-tracker/blob/main/presentation/food-tracker-tutorial.mp4
+
+Final assignment instructions checked December 7: upload code, documentation and presentation (file or video link) to GitHub, link the repository on the TextData project proposal, then click Submit in Coursera. The Coursera submission has an honor-code acknowledgment for the student to review. Illinois MediaSpace is an alternative hosting route; university login has not been completed.
 
 The course's final deadline was shown as December 10, 2026, 11:59 PM Central.
 The progress instructions said to edit TextData rather than submit the report body on Coursera. Follow the final grading page's own requirements for the final assignment; do not assume that posting a local ZIP submits the project.

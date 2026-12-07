@@ -121,19 +121,19 @@ python3 ocr.py data/synthetic_receipt.png
 
 Repository: https://github.com/ziru123/cs410-food-tracker
 
-A fresh clone was checked on December 7, 2026: all 47 source-package files matched and all 29 functional tests passed. The tutorial has been produced locally; an Illinois MediaSpace viewing link and final course submission are still pending.
+A fresh clone was checked on December 7, 2026: all 47 source-package files matched and all 29 functional tests passed. The tutorial video and captions are included in `presentation/`. The final Coursera assignment instructions allow a presentation file or video link in GitHub. TextData linking and the final Coursera submission remain separate steps.
 
 ## Course materials
 
 - `docs/final-project-report.txt`: current implementation, evaluation, limitations, and account-continuity note.
 - `docs/tutorial-transcript.txt`: narration used in the completed MP4 walkthrough.
 - `docs/demo-script.txt`: optional script for a separate live recording.
-- The delivery includes `food-tracker-tutorial.mp4` and an SRT caption file; these are delivered beside the source ZIP, not stored inside it.
+- [Watch/download the tutorial](presentation/food-tracker-tutorial.mp4) (4 minutes 40 seconds) and [SRT captions](presentation/food-tracker-tutorial.srt). The video uses actual application screenshots and synthesized English narration.
 - `docs/submission-status.txt`: completed deliverables and outstanding course steps.
 - `docs/real-receipt-evaluation.txt`: public study methodology, results, and remaining human review.
 - `progress-report.txt`: historical milestone report already posted; not rewritten retroactively.
 
-Source code and fixtures were created with AI assistance. The recorded results come from executed code. Review the implementation and explain it in your own words before submitting. A narrated MP4 using actual application screenshots and explanatory graphics has been produced with synthesized English narration. It is not a continuous screen recording or the student’s recorded voice. The local package does not imply that the source repository or video has been published.
+Source code and fixtures were created with AI assistance. The recorded results come from executed code. Review the implementation and explain it in your own words before submitting. A narrated MP4 using actual application screenshots and explanatory graphics has been produced with synthesized English narration. It is not a continuous screen recording or the student’s recorded voice. The source repository and tutorial file are published on GitHub. Publication alone does not complete the course submission.
 
 ## Reference
 
