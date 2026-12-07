@@ -1,0 +1,37 @@
+PUBLIC REAL-RECEIPT STUDY — DECEMBER 6, 2026
+
+Source: JensWalter/my-receipts, CC0, https://github.com/JensWalter/my-receipts
+Pinned revision: 0b875ba0d5e50b9dda57c33dceb253a3503b9241
+Source license: data/public-receipts/SOURCE-LICENSE.txt
+
+SELECTION AND LABELS
+The initial selection contains all 18 US/CA/UK grocery/pharmacy filenames matching the specified retailer names, plus the first 12 indexed US/UK restaurant filenames. Before examining OCR output, visual review identified r18 as the same purchase as r17, r25 as the same purchase as r24 with a handwritten tip, and r26 as too faded to label three product names reliably. The next three indexed restaurant filenames were added. All 33 first-page scans were processed; 30 distinct legible receipts were scored (17 retail,13 restaurant). Two French-language Metro receipts were retained. Nine second pages were visually inspected and show advertising rather than itemized purchases.
+
+The assistant visually transcribed 127 positive-priced food/drink rows before inspecting pipeline output. These are AI visual labels, not independent human annotations. No claim is made that Ziru Ma collected the receipts or personally verified the labels. Zero-price modifiers, deposits, shopping bags, tax, payment, and totals are excluded. Paid food modifiers count as item rows. Quantities are not scored. Values are line totals in the receipt's own currency; currencies are not converted.
+
+METRIC
+A candidate must have the exact expected line price and normalized-description SequenceMatcher similarity >=0.65, or a substring relation with shorter description length >=5. Candidate pairs are sorted by similarity and greedily assigned one-to-one. This tolerant matching rule accommodates some OCR spelling errors but introduces a scoring assumption. Counts measure item-and-price recovery, not exact OCR transcription accuracy. Matching indices and missed expected items are retained for review.
+
+INITIAL BASELINE (FROZEN PRE-FIX PARSER)
+30 receipts,127 expected rows,144 extracted rows.
+TP91,FP53,FN36.
+Precision91/144=63.19%;recall91/127=71.65%.
+3/30 receipts had zero false positives and zero false negatives.
+Exact baseline parser and output are preserved under results/public-baseline/.
+
+IMPROVEMENT AND REGRESSION RESULT
+Inspection revealed split barcode/price lines, package sizes mistaken for prices, multi-character tax codes, weight-price continuations, and variants of payment/tax headings. Parser fixes and five new functional regression tests were added. No OCR model was trained or changed.
+30 receipts,127 expected rows,135 extracted rows.
+TP117,FP18,FN10.
+Precision117/135=86.67%;recall117/127=92.13%.
+17/30 receipts had zero false positives and zero false negatives.
+Retail:47/52 recovered,10FP,5FN;precision82.46%,recall90.38%.
+Restaurant:70/75 recovered,8FP,5FN;precision89.74%,recall93.33%.
+The improved result is post-hoc regression evidence, NOT held-out performance.
+
+LIMITATIONS
+One public collector's convenience sample, mixed retail and restaurant domains, and source-quality exclusions limit generalization. AI labels can be wrong and require independent human review. Public scans do not replace the original proposal's independently manually annotated household study. Catalog mapping and user-based search evaluation remain unmeasured on this set. Remaining OCR errors cannot be reliably repaired by line-parsing rules alone.
+
+REPRODUCE
+python3 evaluate_public.py --images ./local-scans --download
+Requires the project OCR backend, curl, and pdftoppm. The manifest pins PDF URLs/hashes and documents all exclusions. Full OCR text can be saved with --raw-output local-ocr.json for local inspection. Do not publish that cache or personal inventory databases.

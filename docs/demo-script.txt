@@ -1,0 +1,31 @@
+FOOD TRACKER — TUTORIAL SCRIPT (ABOUT 4–5 MINUTES)
+Optional script for a separate live recording. The delivered MP4 uses the narration in tutorial-transcript.txt and actual application screenshots.
+
+0:00–0:30 — Problem and scope
+Show the homepage. Explain that the prototype converts receipts into a searchable local grocery inventory. Explain that dates are entered by the user. It is a local, single-user prototype.
+
+0:30–1:25 — Image to editable text
+Start with a clean demonstration database:
+python3 server.py --port 8411 --db demo-video.sqlite3
+Open http://127.0.0.1:8411 in Safari.
+Upload data/synthetic_receipt.png. State clearly: “This is a generated demonstration receipt, not a real purchase.” Explain that Apple's on-device Vision framework recognizes text and the Python helper groups fragments into rows. Review the text in the textarea.
+
+1:25–2:15 — Review and save
+Click Review items. Show the suggested milk, eggs, and spinach names. Describe character n-gram matching and why abbreviations benefit from it. Explain that similarity scores are not probabilities. Change a name to demonstrate correction. Enter a date of your choice; state that it was entered manually. Show the checkboxes and Add a missed item button. Save the selected items.
+
+2:15–3:00 — Inventory workflow
+Search “spinach.” Clear the query. Edit a name or date. Mark an item used and show it disappears from active inventory. Include used/discarded items and restore it. Preview and attempt to save the same receipt again to show duplicate rejection.
+
+3:00–3:40 — Implementation
+Show food_tracker.py (parser, n-grams, TF-IDF, SQLite) and ocr_vision.swift (system OCR wrapper). Explain that the project did not train the OCR model. Show the local web interface and transactional reviewed import. Mention all receipt processing stays local.
+
+3:40–4:30 — Evidence and limitations
+Show results/test-results.txt: 29 passing tests.
+Show results/ocr-smoke-test.json: actual OCR on one synthetic image.
+Show current and archived evaluation results. Explain that the former test split informed fixes and is now a regression suite. Show the public receipt evaluation: 30 real public scans with AI visual labels, 117/127 recovered item rows after fixes, precision 86.67% and recall 92.13%. Explain that these are post-hoc regression results. Independent human review and household user testing remain incomplete. Do not describe synthetic scores as real-world accuracy.
+
+4:30–5:00 — Reproduction and attribution
+Show README installation/use commands. Acknowledge AI implementation assistance and Apple Vision as the OCR component. Conclude with the need for new untouched receipts and independent human review.
+
+RECORDING AND PUBLICATION
+Use your own narration after reviewing the code. Record the actual app workflow above. Upload the completed tutorial to Illinois MediaSpace as required by the course, check its viewing permissions, and add its verified link to the TextData project update. Do not insert an invented link or describe this script as an uploaded presentation.

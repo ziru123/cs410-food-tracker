@@ -1,0 +1,8 @@
+Functional test run: December 6, 2026
+Runtime: Python 3.14.7
+Command: python3 -m unittest discover -s tests -v
+Result: 12 tests passed, 0 failures, 0 errors.
+
+Coverage: receipt totals/payments/discounts; quantities/product codes/currency; malformed rows; unknown items; exact and fuzzy matching; out-of-vocabulary matching; SQLite persistence/date sorting; corrections/date/status workflow; invalid changes; empty search; CLI preview/import/search/correction; invalid import dates without database creation.
+
+The independent demo command also completed successfully; see demo-transcript.txt.

@@ -1,0 +1,36 @@
+CS410 FINAL PROJECT — STATUS AS OF DECEMBER 6, 2026
+
+Completed locally:
+- Working command-line receipt-text prototype and SQLite inventory.
+- Real Apple Vision image OCR integration on this Mac.
+- Local browser interface with review, correction, manual missed-item entry, save, search, dates, used/discarded status, restoration.
+- Atomic reviewed imports and normalized receipt-text duplicate detection.
+- 29 passing functional tests; real OCR smoke test on one synthetic PNG.
+- Public real-receipt evaluation: 30 scored scans, 127 AI-annotated food/drink rows; 117 recovered after parser fixes (post-hoc regression evidence).
+- Updated source package, README, evaluation evidence, and report.
+- Completed 4-minute 40-second narrated screenshot walkthrough MP4, SRT captions, and transcript. All ten scene layouts visually inspected; full audio/video decode completed.
+
+Not completed:
+- Independent human review of the AI visual annotations and the proposed household user study. Public scans are an explicit change of scope, not student-collected receipts.
+- Public source repository and verified public code link.
+- Upload of the completed tutorial and a verified Illinois MediaSpace viewing link.
+- Final TextData update containing those actual deliverable links and #report.
+- Confirmation that the course staff associate the replacement-account update with the original project and accept the late progress report.
+
+Course locations verified earlier in this chat:
+Original proposal:
+https://textdata.org/submissions/6acc6887a8567d79c2f73ac0
+Replacement-account progress report:
+https://textdata.org/submissions/6b16150105a9aea9650a83b4
+Final grading page:
+https://www.coursera.org/learn/cs-410/assignment-submission/pHUCQ/project-code-documentation-and-presentation
+Tutorial hosting:
+https://mediaspace.illinois.edu/
+
+The course's final deadline was shown as December 10, 2026, 11:59 PM Central.
+The progress instructions said to edit TextData rather than submit the report body on Coursera. Follow the final grading page's own requirements for the final assignment; do not assume that posting a local ZIP submits the project.
+
+Account note to retain:
+“My original TextData account, shown as ziru ma, is no longer accessible. This update is posted from my replacement account and continues the original proposal linked above.”
+
+The report describes the current state honestly and can accompany code. It does not certify all original proposal commitments or final submission steps are complete.

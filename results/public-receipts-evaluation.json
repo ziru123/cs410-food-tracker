@@ -1,0 +1,1592 @@
+{
+  "source": "JensWalter/my-receipts",
+  "source_commit": "0b875ba0d5e50b9dda57c33dceb253a3503b9241",
+  "evaluation_phase": "Post-hoc regression after inspecting public receipt failures; NOT held-out evaluation",
+  "method": {
+    "fixed_before_ocr_review": true,
+    "parser_sha256": "d5004e9136ebdd23c0d7152bfb0e08bd649ea6bc0d489d0abb41b24a20fa402d",
+    "ocr_python_sha256": "85aec5adaac83d106a2ca3063429177566dc6d56fead8ac28e4410f2b8ba81e2",
+    "metric": "One-to-one match requires exact line price and normalized description SequenceMatcher ratio >= 0.65 (or either description is a substring of the other with min length 5). Sort candidate pairs descending by similarity, then greedily match unmatched rows. This measures item-and-price recovery, not OCR character accuracy.",
+    "annotation": "AI visual reading of rendered first pages, before inspecting pipeline predictions. All purchased food/drink merchandise rows included, nonfood merchandise excluded; no human review claimed. Quantity not scored. Unknown catalog products have no catalog label.",
+    "scope": "33 public scans, 31 distinct purchases. Before reading OCR output, 2 duplicate purchases and 1 illegible source were excluded, with next 3 indexed restaurant files appended. 30 scored receipts (17 retail,13 restaurant);2 French receipts retained.",
+    "annotation_policy": "Positive-priced food/drink lines including paid modifiers. Exclude deposits, shopping bags, totals, taxes, discounts, payments, zero-priced modifiers. Score line totals; quantity and currency conversion not evaluated.",
+    "annotation_sha256": "4c5b96e5c1ac49561a0771e519513ce66a331abe7c5863d839f89aff71e3b72b"
+  },
+  "evaluated_parser_sha256": "ccdb9b727c1c177e065bbfe7a680a45e022677ec71edfc4c59585c929e33b107",
+  "scope": "Item-and-line-price recovery against AI visual annotations. NOT OCR character accuracy, catalog mapping accuracy, human validation, or household user study.",
+  "excluded_before_predictions": {
+    "r18": "Same purchase and itemization as r17, duplicate scan.",
+    "r25": "Same itemization as r24, handwritten tip added; duplicate purchase.",
+    "r26": "Faded source: three product descriptions cannot be transcribed reliably. Keep as unscored OCR challenge."
+  },
+  "overall": {
+    "receipts": 30,
+    "expected_items": 127,
+    "extracted_items": 135,
+    "tp": 117,
+    "fp": 18,
+    "fn": 10,
+    "precision": 0.8666666666666667,
+    "recall": 0.9212598425196851,
+    "completely_correct_receipts": 17
+  },
+  "retail": {
+    "receipts": 17,
+    "expected_items": 52,
+    "extracted_items": 57,
+    "tp": 47,
+    "fp": 10,
+    "fn": 5,
+    "precision": 0.8245614035087719,
+    "recall": 0.9038461538461539,
+    "completely_correct_receipts": 11
+  },
+  "restaurant": {
+    "receipts": 13,
+    "expected_items": 75,
+    "extracted_items": 78,
+    "tp": 70,
+    "fp": 8,
+    "fn": 5,
+    "precision": 0.8974358974358975,
+    "recall": 0.9333333333333333,
+    "completely_correct_receipts": 6
+  },
+  "english": {
+    "receipts": 28,
+    "expected_items": 120,
+    "extracted_items": 124,
+    "tp": 110,
+    "fp": 14,
+    "fn": 10,
+    "precision": 0.8870967741935484,
+    "recall": 0.9166666666666666,
+    "completely_correct_receipts": 17
+  },
+  "french": {
+    "receipts": 2,
+    "expected_items": 7,
+    "extracted_items": 11,
+    "tp": 7,
+    "fp": 4,
+    "fn": 0,
+    "precision": 0.6363636363636364,
+    "recall": 1.0,
+    "completely_correct_receipts": 0
+  },
+  "details": [
+    {
+      "id": "r01",
+      "category": "retail",
+      "language": "French",
+      "currency": "CAD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.299,
+      "expected_count": 4,
+      "predicted_count": 7,
+      "tp": 4,
+      "fp": 3,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 1,
+          "prediction_index": 2,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 3,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 3,
+          "prediction_index": 4,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.9615
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": [
+        {
+          "line_number": 7,
+          "price_cents": 10
+        },
+        {
+          "line_number": 13,
+          "price_cents": 63
+        },
+        {
+          "line_number": 46,
+          "price_cents": 2124
+        }
+      ]
+    },
+    {
+      "id": "r02",
+      "category": "retail",
+      "language": "French",
+      "currency": "CAD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.31,
+      "expected_count": 3,
+      "predicted_count": 4,
+      "tp": 3,
+      "fp": 1,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 0.9412
+        },
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.9091
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": [
+        {
+          "line_number": 44,
+          "price_cents": 1491
+        }
+      ]
+    },
+    {
+      "id": "r03",
+      "category": "retail",
+      "language": "English",
+      "currency": "CAD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.302,
+      "expected_count": 2,
+      "predicted_count": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 1.0
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r04",
+      "category": "retail",
+      "language": "English",
+      "currency": "CAD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.221,
+      "expected_count": 4,
+      "predicted_count": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 3,
+          "prediction_index": 3,
+          "description_similarity": 1.0
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r05",
+      "category": "retail",
+      "language": "English",
+      "currency": "CAD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.248,
+      "expected_count": 6,
+      "predicted_count": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 3,
+          "prediction_index": 3,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 4,
+          "prediction_index": 4,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 5,
+          "prediction_index": 5,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.9444
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r06",
+      "category": "retail",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.268,
+      "expected_count": 2,
+      "predicted_count": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.8966
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r07",
+      "category": "retail",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.269,
+      "expected_count": 3,
+      "predicted_count": 0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 3,
+      "matches": [],
+      "missed_items": [
+        {
+          "description": "C.GEYSR ALP SPRNG",
+          "price_cents": 198
+        },
+        {
+          "description": "ITOEN JP OI OCHA GREEN TEA 16.9OZ",
+          "price_cents": 199
+        },
+        {
+          "description": "FRESH N READY DD PITA HAM CHS 7OZ",
+          "price_cents": 429
+        }
+      ],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r08",
+      "category": "retail",
+      "language": "English",
+      "currency": "GBP",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.234,
+      "expected_count": 6,
+      "predicted_count": 7,
+      "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 3,
+          "prediction_index": 3,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 4,
+          "prediction_index": 4,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 5,
+          "prediction_index": 5,
+          "description_similarity": 1.0
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": [
+        {
+          "line_number": 15,
+          "price_cents": 1145
+        }
+      ]
+    },
+    {
+      "id": "r09",
+      "category": "retail",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.255,
+      "expected_count": 2,
+      "predicted_count": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.9545
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 0.9545
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r10",
+      "category": "retail",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.263,
+      "expected_count": 3,
+      "predicted_count": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 0.95
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r11",
+      "category": "retail",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.227,
+      "expected_count": 3,
+      "predicted_count": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.9143
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r12",
+      "category": "retail",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.252,
+      "expected_count": 1,
+      "predicted_count": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 1.0
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r13",
+      "category": "retail",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.243,
+      "expected_count": 2,
+      "predicted_count": 4,
+      "tp": 1,
+      "fp": 3,
+      "fn": 1,
+      "matches": [
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.8947
+        }
+      ],
+      "missed_items": [
+        {
+          "description": "F/LAY RUFFLES REGULAR 9OZ",
+          "price_cents": 429
+        }
+      ],
+      "false_positive_lines": [
+        {
+          "line_number": 8,
+          "price_cents": 399
+        },
+        {
+          "line_number": 9,
+          "price_cents": 90429
+        },
+        {
+          "line_number": 11,
+          "price_cents": 473
+        }
+      ]
+    },
+    {
+      "id": "r14",
+      "category": "retail",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.245,
+      "expected_count": 2,
+      "predicted_count": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.9655
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r15",
+      "category": "retail",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.268,
+      "expected_count": 3,
+      "predicted_count": 4,
+      "tp": 2,
+      "fp": 2,
+      "fn": 1,
+      "matches": [
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.8788
+        }
+      ],
+      "missed_items": [
+        {
+          "description": "BON APPETIT CRUMB DONUTS",
+          "price_cents": 199
+        }
+      ],
+      "false_positive_lines": [
+        {
+          "line_number": 13,
+          "price_cents": 199
+        },
+        {
+          "line_number": 14,
+          "price_cents": 4028999
+        }
+      ]
+    },
+    {
+      "id": "r16",
+      "category": "retail",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.24,
+      "expected_count": 3,
+      "predicted_count": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.9688
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 0.9643
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 0.963
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r17",
+      "category": "retail",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.229,
+      "expected_count": 3,
+      "predicted_count": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 1.0
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r18",
+      "category": "retail",
+      "language": "English",
+      "currency": "USD",
+      "scored": false,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.229,
+      "expected_count": 3,
+      "predicted_count": 4,
+      "tp": 1,
+      "fp": 3,
+      "fn": 2,
+      "matches": [
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 1.0
+        }
+      ],
+      "missed_items": [
+        {
+          "description": "BERRY AND MANGO",
+          "price_cents": 701
+        },
+        {
+          "description": "HOT BAR",
+          "price_cents": 939
+        }
+      ],
+      "false_positive_lines": [
+        {
+          "line_number": 9,
+          "price_cents": 701
+        },
+        {
+          "line_number": 12,
+          "price_cents": 939
+        },
+        {
+          "line_number": 18,
+          "price_cents": 82319
+        }
+      ]
+    },
+    {
+      "id": "r19",
+      "category": "restaurant",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.248,
+      "expected_count": 13,
+      "predicted_count": 15,
+      "tp": 12,
+      "fp": 3,
+      "fn": 1,
+      "matches": [
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 1,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 7,
+          "prediction_index": 6,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 8,
+          "prediction_index": 7,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 10,
+          "prediction_index": 9,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 12,
+          "prediction_index": 11,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 8,
+          "description_similarity": 0.96
+        },
+        {
+          "expected_index": 4,
+          "prediction_index": 3,
+          "description_similarity": 0.9333
+        },
+        {
+          "expected_index": 3,
+          "prediction_index": 2,
+          "description_similarity": 0.9286
+        },
+        {
+          "expected_index": 11,
+          "prediction_index": 10,
+          "description_similarity": 0.9286
+        },
+        {
+          "expected_index": 5,
+          "prediction_index": 4,
+          "description_similarity": 0.9231
+        },
+        {
+          "expected_index": 6,
+          "prediction_index": 5,
+          "description_similarity": 0.9231
+        }
+      ],
+      "missed_items": [
+        {
+          "description": "LAGUN IPA BTL",
+          "price_cents": 509
+        }
+      ],
+      "false_positive_lines": [
+        {
+          "line_number": 37,
+          "price_cents": 1878
+        },
+        {
+          "line_number": 38,
+          "price_cents": 2254
+        },
+        {
+          "line_number": 39,
+          "price_cents": 2505
+        }
+      ]
+    },
+    {
+      "id": "r20",
+      "category": "restaurant",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.217,
+      "expected_count": 6,
+      "predicted_count": 7,
+      "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 4,
+          "prediction_index": 4,
+          "description_similarity": 0.9412
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 0.9375
+        },
+        {
+          "expected_index": 3,
+          "prediction_index": 3,
+          "description_similarity": 0.9375
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 0.9333
+        },
+        {
+          "expected_index": 5,
+          "prediction_index": 5,
+          "description_similarity": 0.9333
+        },
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.8571
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": [
+        {
+          "line_number": 34,
+          "price_cents": 0
+        }
+      ]
+    },
+    {
+      "id": "r21",
+      "category": "restaurant",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.215,
+      "expected_count": 4,
+      "predicted_count": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 0.9375
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 0.9231
+        },
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.9167
+        },
+        {
+          "expected_index": 3,
+          "prediction_index": 3,
+          "description_similarity": 0.875
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r22",
+      "category": "restaurant",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.211,
+      "expected_count": 3,
+      "predicted_count": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 1.0
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r23",
+      "category": "restaurant",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.227,
+      "expected_count": 3,
+      "predicted_count": 3,
+      "tp": 2,
+      "fp": 1,
+      "fn": 1,
+      "matches": [
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 1.0
+        }
+      ],
+      "missed_items": [
+        {
+          "description": "Vanilla_Shake",
+          "price_cents": 625
+        }
+      ],
+      "false_positive_lines": [
+        {
+          "line_number": 10,
+          "price_cents": 5625
+        }
+      ]
+    },
+    {
+      "id": "r24",
+      "category": "restaurant",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.219,
+      "expected_count": 18,
+      "predicted_count": 18,
+      "tp": 18,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 3,
+          "prediction_index": 3,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 4,
+          "prediction_index": 4,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 8,
+          "prediction_index": 8,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 9,
+          "prediction_index": 9,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 11,
+          "prediction_index": 11,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 13,
+          "prediction_index": 13,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 14,
+          "prediction_index": 14,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 15,
+          "prediction_index": 15,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 16,
+          "prediction_index": 16,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 5,
+          "prediction_index": 5,
+          "description_similarity": 0.9375
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 0.9231
+        },
+        {
+          "expected_index": 6,
+          "prediction_index": 6,
+          "description_similarity": 0.9231
+        },
+        {
+          "expected_index": 10,
+          "prediction_index": 10,
+          "description_similarity": 0.9231
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 0.9091
+        },
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.9
+        },
+        {
+          "expected_index": 12,
+          "prediction_index": 12,
+          "description_similarity": 0.9
+        },
+        {
+          "expected_index": 7,
+          "prediction_index": 7,
+          "description_similarity": 0.8889
+        },
+        {
+          "expected_index": 17,
+          "prediction_index": 17,
+          "description_similarity": 0.8889
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r25",
+      "category": "restaurant",
+      "language": "English",
+      "currency": "USD",
+      "scored": false,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.202,
+      "expected_count": 18,
+      "predicted_count": 18,
+      "tp": 18,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 3,
+          "prediction_index": 3,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 4,
+          "prediction_index": 4,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 5,
+          "prediction_index": 5,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 6,
+          "prediction_index": 6,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 7,
+          "prediction_index": 7,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 8,
+          "prediction_index": 8,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 9,
+          "prediction_index": 9,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 11,
+          "prediction_index": 11,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 13,
+          "prediction_index": 13,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 14,
+          "prediction_index": 14,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 15,
+          "prediction_index": 15,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 16,
+          "prediction_index": 16,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 17,
+          "prediction_index": 17,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 0.9231
+        },
+        {
+          "expected_index": 10,
+          "prediction_index": 10,
+          "description_similarity": 0.9231
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 0.9091
+        },
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.9
+        },
+        {
+          "expected_index": 12,
+          "prediction_index": 12,
+          "description_similarity": 0.9
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r26",
+      "category": "restaurant",
+      "language": "English",
+      "currency": "GBP",
+      "scored": false,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.198,
+      "expected_count": 7,
+      "predicted_count": 12,
+      "tp": 7,
+      "fp": 5,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 3,
+          "prediction_index": 3,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 4,
+          "prediction_index": 4,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 5,
+          "prediction_index": 5,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 0.95
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 0.9286
+        },
+        {
+          "expected_index": 6,
+          "prediction_index": 6,
+          "description_similarity": 0.9167
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": [
+        {
+          "line_number": 18,
+          "price_cents": 560
+        },
+        {
+          "line_number": 20,
+          "price_cents": 500
+        },
+        {
+          "line_number": 22,
+          "price_cents": 505
+        },
+        {
+          "line_number": 27,
+          "price_cents": 2710
+        },
+        {
+          "line_number": 31,
+          "price_cents": 536
+        }
+      ]
+    },
+    {
+      "id": "r27",
+      "category": "restaurant",
+      "language": "English",
+      "currency": "GBP",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.203,
+      "expected_count": 3,
+      "predicted_count": 1,
+      "tp": 1,
+      "fp": 0,
+      "fn": 2,
+      "matches": [
+        {
+          "expected_index": 2,
+          "prediction_index": 0,
+          "description_similarity": 0.7742
+        }
+      ],
+      "missed_items": [
+        {
+          "description": "Medium Meal",
+          "price_cents": 1200
+        },
+        {
+          "description": "Stir Fried Beef MED",
+          "price_cents": 25
+        }
+      ],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r28",
+      "category": "restaurant",
+      "language": "English",
+      "currency": "GBP",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.196,
+      "expected_count": 6,
+      "predicted_count": 5,
+      "tp": 5,
+      "fp": 0,
+      "fn": 1,
+      "matches": [
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 4,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 3,
+          "prediction_index": 2,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 4,
+          "prediction_index": 3,
+          "description_similarity": 1.0
+        }
+      ],
+      "missed_items": [
+        {
+          "description": "Soda",
+          "price_cents": 325
+        }
+      ],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r29",
+      "category": "restaurant",
+      "language": "English",
+      "currency": "GBP",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.219,
+      "expected_count": 6,
+      "predicted_count": 8,
+      "tp": 6,
+      "fp": 2,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 4,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 3,
+          "prediction_index": 5,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 4,
+          "prediction_index": 6,
+          "description_similarity": 0.9565
+        },
+        {
+          "expected_index": 5,
+          "prediction_index": 7,
+          "description_similarity": 0.9286
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 2,
+          "description_similarity": 0.9231
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": [
+        {
+          "line_number": 10,
+          "price_cents": 0
+        },
+        {
+          "line_number": 12,
+          "price_cents": 0
+        }
+      ]
+    },
+    {
+      "id": "r30",
+      "category": "restaurant",
+      "language": "English",
+      "currency": "GBP",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.211,
+      "expected_count": 3,
+      "predicted_count": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 0.9412
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 0.9286
+        },
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.9231
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r31",
+      "category": "restaurant",
+      "language": "English",
+      "currency": "GBP",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.217,
+      "expected_count": 4,
+      "predicted_count": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 3,
+          "prediction_index": 3,
+          "description_similarity": 1.0
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r32",
+      "category": "restaurant",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.241,
+      "expected_count": 4,
+      "predicted_count": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 0.9583
+        },
+        {
+          "expected_index": 3,
+          "prediction_index": 3,
+          "description_similarity": 0.95
+        },
+        {
+          "expected_index": 2,
+          "prediction_index": 2,
+          "description_similarity": 0.9375
+        },
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.9333
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": []
+    },
+    {
+      "id": "r33",
+      "category": "restaurant",
+      "language": "English",
+      "currency": "USD",
+      "scored": true,
+      "engine": "Apple Vision (accurate, English, on-device)",
+      "ocr_error": null,
+      "seconds": 0.219,
+      "expected_count": 2,
+      "predicted_count": 3,
+      "tp": 2,
+      "fp": 1,
+      "fn": 0,
+      "matches": [
+        {
+          "expected_index": 1,
+          "prediction_index": 1,
+          "description_similarity": 1.0
+        },
+        {
+          "expected_index": 0,
+          "prediction_index": 0,
+          "description_similarity": 0.8333
+        }
+      ],
+      "missed_items": [],
+      "false_positive_lines": [
+        {
+          "line_number": 12,
+          "price_cents": 108
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "provenance": "One programmatically rendered synthetic receipt; NOT real-world accuracy evaluation.",
+  "image_sha256": "3732dc95a77274394d498a4d759bc4065247e0998baa7d693ccfca35e9c0a215",
+  "engine": "Apple Vision (accurate, English, on-device)",
+  "recognized_text": "SYNTHETIC DEMO RECEIPT\nNOT A REAL PURCHASE\n2% MLK 1GAL 3.79\nLG WHT EGGS DZ 3.19\nORG BABY SPINACH 2.99\nSUBTOTAL 9.97\nTAX 0.50\nVISA 10.47",
+  "expected": [
+    [
+      "milk",
+      379
+    ],
+    [
+      "eggs",
+      319
+    ],
+    [
+      "spinach",
+      299
+    ]
+  ],
+  "predictions": [
+    [
+      "milk",
+      379
+    ],
+    [
+      "eggs",
+      319
+    ],
+    [
+      "spinach",
+      299
+    ]
+  ],
+  "parsed_items": [
+    {
+      "line_number": 3,
+      "raw_line": "2% MLK 1GAL 3.79",
+      "description": "2% MLK 1GAL",
+      "quantity": 1,
+      "price_cents": 379
+    },
+    {
+      "line_number": 4,
+      "raw_line": "LG WHT EGGS DZ 3.19",
+      "description": "LG WHT EGGS DZ",
+      "quantity": 1,
+      "price_cents": 319
+    },
+    {
+      "line_number": 5,
+      "raw_line": "ORG BABY SPINACH 2.99",
+      "description": "ORG BABY SPINACH",
+      "quantity": 1,
+      "price_cents": 299
+    }
+  ],
+  "result": "PASS: actual OCR, parsing, matching, SQLite import, search"
+}

@@ -1,0 +1,19 @@
+Safari verification — December 6, 2026
+Local URL: http://127.0.0.1:8410
+Database: separate demo database outside the deliverable package.
+
+Observed in Safari through native UI:
+1. App loads with image OCR available and empty inventory.
+2. File picker accepts data/synthetic_receipt.png.
+3. Real Apple Vision OCR populates the editable receipt textarea.
+4. Review extracts three items and offers ranked catalog suggestions with scores.
+5. The milk name is edited to “2% milk — reviewed demo”.
+6. Save confirms three items; all three prices are correct and blank dates remain unset.
+7. Search “spinach” shows one active result, baby spinach.
+
+This is a synthetic demonstration, not a real-receipt study or user acceptance test.
+8. Marking spinach used removes it from active search and leaves two active items.
+9. Include used/discarded shows all three records, including spinach with status used.
+10. Restore to active returns spinach to active status. Demo left open in Safari.
+
+Screenshots: safari-review.png and safari-inventory.png.

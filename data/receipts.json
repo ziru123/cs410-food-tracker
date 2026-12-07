@@ -1,0 +1,21 @@
+{
+  "provenance": "All receipt text and labels are synthetic fixtures authored for this prototype. No real shopping receipts or OCR output are represented. Labels are item line numbers and intended catalog IDs. Development and test receipt IDs are disjoint; both use the same fixed grocery catalog.",
+  "receipts": [
+    {"id":"dev01","split":"development","text":"SAMPLE MARKET\nMILK 3.49\nLARGE EGGS 2.99\nBABY SPINACH 2.50\nSUBTOTAL 8.98\nTAX 0.45\nTOTAL 9.43", "items":[[2,"milk"],[3,"eggs"],[4,"spinach"]]},
+    {"id":"dev02","split":"development","text":"SAMPLE GROCER\nSALTED BUTTER 4.29\nGREEK YOGURT 3.99\nSHARP CHEDDAR 2.79\nCOUPON -0.50\nTOTAL 10.57\nCASH 20.00\nCHANGE 9.43", "items":[[2,"butter"],[3,"yogurt"],[4,"cheddar"]]},
+    {"id":"dev03","split":"development","text":"SAMPLE FRESH\nBONELESS CHICKEN BREAST 8.25\nATLANTIC SALMON 9.50\nFIRM TOFU 2.69\nTOTAL 20.44", "items":[[2,"chicken"],[3,"salmon"],[4,"tofu"]]},
+    {"id":"dev04","split":"development","text":"SAMPLE FOODS\nBABY CARROTS $1.99\nBROCCOLI CROWNS $2.49\nROMAINE HEARTS $3.49\nSALES TAX $0.40\nTOTAL $8.37", "items":[[2,"carrots"],[3,"broccoli"],[4,"lettuce"]]},
+    {"id":"dev05","split":"development","text":"SAMPLE STORE\n2 x CUCUMBER 1.98\nCHERRY TOMATOES 2.99\nWHITE MUSHROOMS 2.49\nSUB TOTAL 7.46\nDEBIT 7.46", "items":[[2,"cucumber"],[3,"tomatoes"],[4,"mushrooms"]]},
+    {"id":"dev06","split":"development","text":"SAMPLE MARKET\nFRESH STRAWBERRIES 3.99 F\nFRESH BLUEBERRIES 3.49 F\nORANGE JUICE 4.29 F\nBOTTLE DEPOSIT 0.10\nTOTAL 11.87", "items":[[2,"strawberries"],[3,"blueberries"],[4,"orange_juice"]]},
+    {"id":"dev07","split":"development","text":"SAMPLE GROCER\n000123456789 ALMOND MILK 3.59\n000987654321 CREAM CHEESE 2.29\nCLASSIC HUMMUS 3.99\nSAVINGS 1.00\nTOTAL 9.87", "items":[[2,"almond_milk"],[3,"cream_cheese"],[4,"hummus"]]},
+    {"id":"dev08","split":"development","text":"SAMPLE FOODS\nWHL MILK GAL 4.19\nSLICED TURKEY 5.29\nGROUND BEEF 6.49\nSHRED MOZZARELLA 3.19\nSOUR CREAM 2.09\nTOTAL 21.25", "items":[[2,"whole_milk"],[3,"turkey"],[4,"beef"],[5,"mozzarella"],[6,"sour_cream"]]},
+    {"id":"test01","split":"test","text":"SYNTHETIC RECEIPT A\n2% MLK 1GAL 3.79\nLG WHT EGGS DZ 3.19\nORG BABY SPINACH 2.99\nSUBTOTAL 9.97\nTAX 0.50\nVISA 10.47", "items":[[2,"milk"],[3,"eggs"],[4,"spinach"]]},
+    {"id":"test02","split":"test","text":"SYNTHETIC RECEIPT B\nGRK YOG VAN 4.19\nCHEDDAR BLK 2.99\nSALTD BUTTR 4.49\nCOUPON 0.50\nTOTAL 11.17", "items":[[2,"yogurt"],[3,"cheddar"],[4,"butter"]]},
+    {"id":"test03","split":"test","text":"SYNTHETIC RECEIPT C\nBNLS CHKN BRST 8.99\nSALMON FILLET 10.25\nXTRA FIRM TOFU 2.89\nLEAN GRND BEEF 6.99\nTOTAL 29.12\nPAYMENT 29.12", "items":[[2,"chicken"],[3,"salmon"],[4,"tofu"],[5,"beef"]]},
+    {"id":"test04","split":"test","text":"SYNTHETIC RECEIPT D\n2 x ENGLISH CUCUMBER $2.18\nBABY CARROT $2.19\nBROCC FLORETS $2.79\nROMAINE HRTS $3.69\nBAG FEE $0.10\nTOTAL $10.95", "items":[[2,"cucumber"],[3,"carrots"],[4,"broccoli"],[5,"lettuce"]]},
+    {"id":"test05","split":"test","text":"SYNTHETIC RECEIPT E\nSTRAWBRY 1LB 4.49\nBLUEBERRIES PT 3.99\nCHRY TOMATO 3.29\nSLICED MUSHROOM 2.69\nYOU SAVED 1.50\nTOTAL 14.46", "items":[[2,"strawberries"],[3,"blueberries"],[4,"tomatoes"],[5,"mushrooms"]]},
+    {"id":"test06","split":"test","text":"SYNTHETIC RECEIPT F\nUNSWT ALMOND BEV 3.89\nCRM CHEESE SPRD 2.49\nHUMMUS CLASSIC 4.29\nORANGE JCE NP 4.59\nCREDIT 15.26", "items":[[2,"almond_milk"],[3,"cream_cheese"],[4,"hummus"],[5,"orange_juice"]]},
+    {"id":"test07","split":"test","text":"SYNTHETIC RECEIPT G\nWHL MILK GALLON 4.39\nDELI TURKEY SLCS 5.49\nMOZZARELLA SHRED 3.39\nCULT SOUR CREAM 2.29\nTOTAL 15.56", "items":[[2,"whole_milk"],[3,"turkey"],[4,"mozzarella"],[5,"sour_cream"]]},
+    {"id":"test08","split":"test","text":"SYNTHETIC CHALLENGE RECEIPT\nMLK 3.59\nCHK BRST\n7.99\nSERVICE FEE 0.30\nGREEK YOGURT 3,99\nREFUND -1.00\nTOTAL 15.87", "items":[[2,"milk"],[3,"chicken"],[6,"yogurt"]]}
+  ]
+}

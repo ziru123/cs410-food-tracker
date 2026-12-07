@@ -1,0 +1,32 @@
+NARRATED SCREENSHOT WALKTHROUGH
+Synthesized Samantha voice; not the student’s recorded voice.
+
+From a receipt to a searchable inventory
+Food Tracker is a local prototype for turning receipt information into a searchable grocery inventory. This tutorial explains the workflow, the text retrieval method, and the evidence behind the results. The screenshots come from the tested application. Implementation and documentation were developed with AI assistance, and this walkthrough uses synthesized narration.
+
+Start locally and choose a receipt
+Run Python three, server dot py, dash dash open, from the project folder. The application opens at the local address shown here. You can upload a receipt image, paste text, or try the built-in sample. The sample shown in this tutorial was generated for testing. It is not a real purchase and is not counted as real receipt accuracy evidence.
+
+Recognize text, then check it
+On this Mac, a small Swift helper calls Apple's Vision framework. Python groups recognized fragments by vertical alignment and orders each row from left to right. Review the text before continuing, because faint printing, skew, and nearby columns can confuse recognition. The project uses the operating system's OCR model; it does not train a new model. Uploaded images are processed locally and deleted afterward.
+
+Review every suggested item
+Choose Review items. Each row shows a suggested grocery name, quantity, line price, and optional use-by date. The screenshot shows a milk name being edited before saving. Uncheck fees or unwanted items, and use Add a missed item when necessary. Dates must be entered by the user; the application never infers expiration dates. Prices refer to the total for a receipt line, not a price per unit.
+
+Save, search, and keep the list current
+Save selected items to the local SQLite database. Search ranks up to five active records by text similarity. Marking spinach used removes it from active search, while the history option keeps the record available for restoration. Name and date corrections remain editable. The web import workflow also blocks the same normalized receipt text from being saved twice. Different OCR text can still evade that simple duplicate check.
+
+How grocery matching works
+Grocery suggestions use character three to five gram TF IDF with logarithmic term frequency, smoothed inverse document frequency, and cosine similarity. The index is fitted only on a fixed catalog of twenty six grocery items and their aliases. Each item receives its best alias score. Exact normalized string matching provides a baseline. Similarity scores are not probabilities, and the small catalog does not cover every product or restaurant dish.
+
+Functional verification
+Twenty nine automated functional tests passed. They exercise parsing, command line use, the HTTP workflow, persistence, corrections, rollback, duplicate rejection, and local request checks. A separate smoke test actually ran Apple Vision on the synthetic image and recovered all three intended names and prices. Twenty authored queries check lexical inventory search. These easy synthetic checks are useful for regressions, but they do not establish real world accuracy.
+
+Testing public, real receipt scans
+The additional study uses public receipt scans from Jens Walter's CC zero collection. Thirty scored receipts contain one hundred twenty seven positive priced food and drink rows, transcribed by AI visual review. The initial pipeline recovered ninety one rows. After fixes for split barcodes and prices, tax codes, weighted lines, and payment filters, it recovered one hundred seventeen. Precision became eighty six point seven percent and recall ninety two point one percent. Those improved numbers are regression results after inspecting failures, not held out performance.
+
+What the results do not establish
+The public study is exploratory. Two duplicate purchases and one illegible source were excluded before reviewing OCR predictions, and the next indexed receipts were added. Source identifiers and exclusions are recorded. The labels have not received independent human review. This differs from the proposal's planned student collected, manually annotated study. Catalog mapping accuracy and real user search behavior were not measured on these public scans. User correction remains essential.
+
+Reproduce the work
+The repository includes the application, synthetic fixtures, public receipt source manifest, annotation protocol, reproducible evaluator, and detailed results. Run the commands shown here from the project folder. Public evaluation also requires curl and a PDF renderer, as explained in the README. Review the source and the documented limitations before using or presenting the system. The main contribution is a working, editable receipt to inventory workflow with transparent evaluation and failure analysis.

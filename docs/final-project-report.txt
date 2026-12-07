@@ -1,0 +1,57 @@
+Food Tracker with Receipt Text Extraction and Grocery Search
+CS410 Fall 2026 — Implementation and Evaluation Report
+Ziru Ma (ziruma2)
+December 6, 2026
+
+ACCOUNT CONTINUITY
+My previous TextData account, displayed as “ziru ma,” is no longer accessible. This project continues the proposal posted on October 11, 2026:
+https://textdata.org/submissions/6acc6887a8567d79c2f73ac0
+The replacement-account progress update is:
+https://textdata.org/submissions/6b16150105a9aea9650a83b4
+
+PROBLEM AND IMPLEMENTED WORKFLOW
+Food Tracker converts receipt information into an editable, searchable local grocery inventory. Users upload an image or paste receipt text, review suggested items, correct names/quantities/prices, add missed items, and save a batch to SQLite. Inventory supports text search, optional user-entered dates, corrections, used/discarded statuses, and restoration. This is a single-user local prototype, not a shared household service. It does not infer expiration dates.
+
+METHOD
+Python implements the parser, retrieval, inventory, command-line tools, and local HTTP service. The browser interface uses HTML/CSS/JavaScript. A Swift helper invokes Apple's Vision framework on macOS using accurate English recognition with language correction disabled. Python groups positioned OCR fragments into rows. The project did not train the OCR model. A Tesseract fallback is implemented but untested in this environment.
+
+Parsing rules recover descriptions and line-total prices, support explicit integer quantities, recognize adjacent barcode/price and common weight-price rows, and filter common totals, taxes, payment lines, deposits, and fees. Weight is not stored as a quantity. Complex receipts can still require manual correction. Web imports are atomic and use normalized receipt-text fingerprints for duplicate rejection; different OCR text can evade this heuristic.
+
+Grocery suggestions use character 3–5 gram TF-IDF with log term frequency, smoothed inverse document frequency, L2 normalization, and cosine similarity. A fixed catalog contains 26 items and their aliases. Each item's best alias score determines its rank. Exact normalized matching against the same catalog provides a baseline. Scores below 0.30 retain the raw description in the review interface. Similarity is not a probability and is not a validated unknown-product detector. Users can override all suggestions. Search over active inventory is lexical, not semantic.
+
+FUNCTIONAL VALIDATION
+29 automated functional tests passed, including parser edge cases, matching, persistence, date validation, corrections, status transitions, command-line workflows, HTTP preview/import, duplicate rejection, transaction rollback, and request checks. Five new regression tests cover layouts exposed by public receipts. A separate actual Apple Vision smoke test recovered all three intended names and prices from a generated synthetic PNG, saved the items, and searched the database. A mocked OCR endpoint test checks upload cleanup only and is not OCR accuracy evidence. The browser workflow was also exercised in Safari.
+
+SYNTHETIC EVALUATION
+The original milestone used 8 development and 8 separate authored synthetic test receipts. Its test split recovered 28/29 expected items with one false positive and one false negative: precision and recall 96.55%. On correctly extracted rows, TF-IDF top 1 was 28/28 versus 3/28 for exact matching. After those failures informed fixes, the same former test split recovered 29/29 and TF-IDF ranked 29/29 intended items first, versus 3/29 for exact matching. These later figures are regression evidence. Historical results remain archived.
+
+20 authored search queries over 26 canonical inventory records give mean Precision@5 of 0.25 and Recall@5 of 1.00. Each query has only 1–3 relevant records, so the average attainable Precision@5 is 0.25. These easy synthetic queries do not establish real-user search performance.
+
+PUBLIC REAL-RECEIPT STUDY
+An additional study uses public scans from JensWalter/my-receipts, released under CC0:
+https://github.com/JensWalter/my-receipts
+The manifest pins source revision 0b875ba0d5e50b9dda57c33dceb253a3503b9241 and PDF hashes. The initial 30-file selection was fixed before OCR. Visual review found two duplicate purchases and one source with illegible product descriptions; the next three indexed restaurant receipts were appended before reading OCR output. All 33 scans were processed. Thirty distinct legible receipts were scored: 17 retail and 13 restaurant receipts, including 2 French receipts. Nine second pages contain advertising, confirmed visually, and are not OCR inputs.
+
+The 127 expected positive-priced food/drink rows were transcribed by AI visual review before examining predictions. These are not independent human annotations or the student's own purchases. A correct recovery requires the exact line price and a specified tolerant description match, assigned one-to-one. This metric evaluates item-and-price recovery, not OCR character accuracy, quantity accuracy, or catalog mapping.
+
+Before the public-data fixes, the pipeline recovered 91/127 expected rows, with 53 false positives and 36 false negatives: precision 63.19%, recall 71.65%. After parser improvements, it recovered 117/127, with 18 false positives and 10 false negatives: precision 86.67%, recall 92.13%. Seventeen of 30 receipts were entirely correct by this metric. The retail subset recovered 47/52 rows; restaurants recovered 70/75. Original parser/output and improved results are both preserved.
+
+Because the failures informed the changes, the improved public results are post-hoc regression results, NOT independent held-out performance. The small convenience sample, mixed domains, source-quality exclusions, heuristic matching, and AI labels limit conclusions.
+
+DELIVERABLES AND LIMITATIONS
+The source package includes the application, installation/use documentation, synthetic fixtures, public-source manifest, AI annotations, evaluation protocol, tests, and detailed results. A narrated MP4 walkthrough and SRT captions accompany the source package. The video uses screenshots from the tested app and explanatory graphics with synthesized narration; it is not a continuous live screen recording or the student's recorded voice.
+
+Independent human review of the public annotations and a household user study remain incomplete. This public study is a documented change from the original plan to collect and manually annotate 30 receipts. Unknown products, damaged OCR, weight quantities, multi-column layouts, mixed currencies, and duplicate photographs remain limitations. A larger catalog and new untouched real receipts are needed for further validation. Repository/video publication and final TextData submission are separate from producing local files and must be verified before claiming submission.
+
+REPRODUCIBILITY
+python3 server.py --open
+python3 -m unittest discover -s tests -v
+python3 evaluate.py
+python3 verify_ocr.py
+python3 evaluate_public.py --images ./local-scans --download
+python3 demo.py
+
+The public evaluator additionally requires curl and Poppler's pdftoppm. OCR requirements and platform limitations are documented in the README. Full raw OCR and personal inventory files are excluded from the public package.
+
+ASSISTANCE AND ATTRIBUTION
+The implementation, fixtures, tests, public-receipt visual annotations, documentation, and tutorial were developed with AI assistance. Reported results come from executed code. Independent student authorship or personal validation is not claimed. The student should understand and review the work before course submission. Apple supplies the OCR framework; Jens Walter supplies the public receipt scans under CC0.

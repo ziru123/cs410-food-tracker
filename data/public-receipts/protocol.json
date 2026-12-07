@@ -1,0 +1,10 @@
+{
+  "fixed_before_ocr_review": true,
+  "parser_sha256": "d5004e9136ebdd23c0d7152bfb0e08bd649ea6bc0d489d0abb41b24a20fa402d",
+  "ocr_python_sha256": "85aec5adaac83d106a2ca3063429177566dc6d56fead8ac28e4410f2b8ba81e2",
+  "metric": "One-to-one match requires exact line price and normalized description SequenceMatcher ratio >= 0.65 (or either description is a substring of the other with min length 5). Sort candidate pairs descending by similarity, then greedily match unmatched rows. This measures item-and-price recovery, not OCR character accuracy.",
+  "annotation": "AI visual reading of rendered first pages, before inspecting pipeline predictions. All purchased food/drink merchandise rows included, nonfood merchandise excluded; no human review claimed. Quantity not scored. Unknown catalog products have no catalog label.",
+  "scope": "33 public scans, 31 distinct purchases. Before reading OCR output, 2 duplicate purchases and 1 illegible source were excluded, with next 3 indexed restaurant files appended. 30 scored receipts (17 retail,13 restaurant);2 French receipts retained.",
+  "annotation_policy": "Positive-priced food/drink lines including paid modifiers. Exclude deposits, shopping bags, totals, taxes, discounts, payments, zero-priced modifiers. Score line totals; quantity and currency conversion not evaluated.",
+  "annotation_sha256": "4c5b96e5c1ac49561a0771e519513ce66a331abe7c5863d839f89aff71e3b72b"
+}

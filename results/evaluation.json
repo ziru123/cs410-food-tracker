@@ -1,0 +1,1065 @@
+{
+  "receipt_data_provenance": "All receipt text and labels are synthetic fixtures authored for this prototype. No real shopping receipts or OCR output are represented. Labels are item line numbers and intended catalog IDs. Development and test receipt IDs are disjoint; both use the same fixed grocery catalog.",
+  "query_data_provenance": "20 authored lexical queries and relevance labels for a synthetic inventory with one active item for each catalog entry. This is a smoke-test benchmark, not user-query research or real-world validation.",
+  "method": "Fixed catalog; TF-IDF fitted only on catalog name variants. Top-1 matching is measured without the review threshold. The former test split is now a regression suite: its split-line and service-fee failures informed parser fixes. These results are NOT held-out generalization estimates. Original milestone results are archived in results/progress-milestone/.",
+  "development": {
+    "receipts": 8,
+    "expected_item_lines": 26,
+    "true_positives": 26,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "extraction_precision": 1.0,
+    "extraction_recall": 1.0,
+    "matching_denominator_correctly_extracted_lines": 26,
+    "tfidf_top1_correct": 26,
+    "tfidf_top1_accuracy": 1.0,
+    "exact_top1_correct": 24,
+    "exact_top1_accuracy": 0.9230769230769231,
+    "end_to_end_correct_item_and_match_recall": 1.0,
+    "details": [
+      {
+        "receipt": "dev01",
+        "line": 2,
+        "description": "MILK",
+        "expected": "milk",
+        "suggestion": {
+          "id": "milk",
+          "name": "2% milk",
+          "score": 1.0
+        },
+        "exact_baseline": "milk",
+        "extracted": true
+      },
+      {
+        "receipt": "dev01",
+        "line": 3,
+        "description": "LARGE EGGS",
+        "expected": "eggs",
+        "suggestion": {
+          "id": "eggs",
+          "name": "large eggs",
+          "score": 1.0
+        },
+        "exact_baseline": "eggs",
+        "extracted": true
+      },
+      {
+        "receipt": "dev01",
+        "line": 4,
+        "description": "BABY SPINACH",
+        "expected": "spinach",
+        "suggestion": {
+          "id": "spinach",
+          "name": "baby spinach",
+          "score": 1.0
+        },
+        "exact_baseline": "spinach",
+        "extracted": true
+      },
+      {
+        "receipt": "dev02",
+        "line": 2,
+        "description": "SALTED BUTTER",
+        "expected": "butter",
+        "suggestion": {
+          "id": "butter",
+          "name": "salted butter",
+          "score": 1.0
+        },
+        "exact_baseline": "butter",
+        "extracted": true
+      },
+      {
+        "receipt": "dev02",
+        "line": 3,
+        "description": "GREEK YOGURT",
+        "expected": "yogurt",
+        "suggestion": {
+          "id": "yogurt",
+          "name": "Greek yogurt",
+          "score": 1.0
+        },
+        "exact_baseline": "yogurt",
+        "extracted": true
+      },
+      {
+        "receipt": "dev02",
+        "line": 4,
+        "description": "SHARP CHEDDAR",
+        "expected": "cheddar",
+        "suggestion": {
+          "id": "cheddar",
+          "name": "cheddar cheese",
+          "score": 1.0
+        },
+        "exact_baseline": "cheddar",
+        "extracted": true
+      },
+      {
+        "receipt": "dev03",
+        "line": 2,
+        "description": "BONELESS CHICKEN BREAST",
+        "expected": "chicken",
+        "suggestion": {
+          "id": "chicken",
+          "name": "chicken breast",
+          "score": 1.0
+        },
+        "exact_baseline": "chicken",
+        "extracted": true
+      },
+      {
+        "receipt": "dev03",
+        "line": 3,
+        "description": "ATLANTIC SALMON",
+        "expected": "salmon",
+        "suggestion": {
+          "id": "salmon",
+          "name": "salmon fillet",
+          "score": 1.0
+        },
+        "exact_baseline": "salmon",
+        "extracted": true
+      },
+      {
+        "receipt": "dev03",
+        "line": 4,
+        "description": "FIRM TOFU",
+        "expected": "tofu",
+        "suggestion": {
+          "id": "tofu",
+          "name": "firm tofu",
+          "score": 1.0
+        },
+        "exact_baseline": "tofu",
+        "extracted": true
+      },
+      {
+        "receipt": "dev04",
+        "line": 2,
+        "description": "BABY CARROTS",
+        "expected": "carrots",
+        "suggestion": {
+          "id": "carrots",
+          "name": "baby carrots",
+          "score": 1.0
+        },
+        "exact_baseline": "carrots",
+        "extracted": true
+      },
+      {
+        "receipt": "dev04",
+        "line": 3,
+        "description": "BROCCOLI CROWNS",
+        "expected": "broccoli",
+        "suggestion": {
+          "id": "broccoli",
+          "name": "broccoli",
+          "score": 1.0
+        },
+        "exact_baseline": "broccoli",
+        "extracted": true
+      },
+      {
+        "receipt": "dev04",
+        "line": 4,
+        "description": "ROMAINE HEARTS",
+        "expected": "lettuce",
+        "suggestion": {
+          "id": "lettuce",
+          "name": "romaine lettuce",
+          "score": 1.0
+        },
+        "exact_baseline": "lettuce",
+        "extracted": true
+      },
+      {
+        "receipt": "dev05",
+        "line": 2,
+        "description": "CUCUMBER",
+        "expected": "cucumber",
+        "suggestion": {
+          "id": "cucumber",
+          "name": "cucumber",
+          "score": 1.0
+        },
+        "exact_baseline": "cucumber",
+        "extracted": true
+      },
+      {
+        "receipt": "dev05",
+        "line": 3,
+        "description": "CHERRY TOMATOES",
+        "expected": "tomatoes",
+        "suggestion": {
+          "id": "tomatoes",
+          "name": "cherry tomatoes",
+          "score": 1.0
+        },
+        "exact_baseline": "tomatoes",
+        "extracted": true
+      },
+      {
+        "receipt": "dev05",
+        "line": 4,
+        "description": "WHITE MUSHROOMS",
+        "expected": "mushrooms",
+        "suggestion": {
+          "id": "mushrooms",
+          "name": "white mushrooms",
+          "score": 1.0
+        },
+        "exact_baseline": "mushrooms",
+        "extracted": true
+      },
+      {
+        "receipt": "dev06",
+        "line": 2,
+        "description": "FRESH STRAWBERRIES",
+        "expected": "strawberries",
+        "suggestion": {
+          "id": "strawberries",
+          "name": "strawberries",
+          "score": 1.0
+        },
+        "exact_baseline": "strawberries",
+        "extracted": true
+      },
+      {
+        "receipt": "dev06",
+        "line": 3,
+        "description": "FRESH BLUEBERRIES",
+        "expected": "blueberries",
+        "suggestion": {
+          "id": "blueberries",
+          "name": "blueberries",
+          "score": 1.0
+        },
+        "exact_baseline": "blueberries",
+        "extracted": true
+      },
+      {
+        "receipt": "dev06",
+        "line": 4,
+        "description": "ORANGE JUICE",
+        "expected": "orange_juice",
+        "suggestion": {
+          "id": "orange_juice",
+          "name": "orange juice",
+          "score": 1.0
+        },
+        "exact_baseline": "orange_juice",
+        "extracted": true
+      },
+      {
+        "receipt": "dev07",
+        "line": 2,
+        "description": "ALMOND MILK",
+        "expected": "almond_milk",
+        "suggestion": {
+          "id": "almond_milk",
+          "name": "almond milk",
+          "score": 1.0
+        },
+        "exact_baseline": "almond_milk",
+        "extracted": true
+      },
+      {
+        "receipt": "dev07",
+        "line": 3,
+        "description": "CREAM CHEESE",
+        "expected": "cream_cheese",
+        "suggestion": {
+          "id": "cream_cheese",
+          "name": "cream cheese",
+          "score": 1.0
+        },
+        "exact_baseline": "cream_cheese",
+        "extracted": true
+      },
+      {
+        "receipt": "dev07",
+        "line": 4,
+        "description": "CLASSIC HUMMUS",
+        "expected": "hummus",
+        "suggestion": {
+          "id": "hummus",
+          "name": "classic hummus",
+          "score": 1.0
+        },
+        "exact_baseline": "hummus",
+        "extracted": true
+      },
+      {
+        "receipt": "dev08",
+        "line": 2,
+        "description": "WHL MILK GAL",
+        "expected": "whole_milk",
+        "suggestion": {
+          "id": "whole_milk",
+          "name": "whole milk",
+          "score": 0.597853
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "dev08",
+        "line": 3,
+        "description": "SLICED TURKEY",
+        "expected": "turkey",
+        "suggestion": {
+          "id": "turkey",
+          "name": "sliced turkey",
+          "score": 1.0
+        },
+        "exact_baseline": "turkey",
+        "extracted": true
+      },
+      {
+        "receipt": "dev08",
+        "line": 4,
+        "description": "GROUND BEEF",
+        "expected": "beef",
+        "suggestion": {
+          "id": "beef",
+          "name": "ground beef",
+          "score": 1.0
+        },
+        "exact_baseline": "beef",
+        "extracted": true
+      },
+      {
+        "receipt": "dev08",
+        "line": 5,
+        "description": "SHRED MOZZARELLA",
+        "expected": "mozzarella",
+        "suggestion": {
+          "id": "mozzarella",
+          "name": "mozzarella cheese",
+          "score": 0.854838
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "dev08",
+        "line": 6,
+        "description": "SOUR CREAM",
+        "expected": "sour_cream",
+        "suggestion": {
+          "id": "sour_cream",
+          "name": "sour cream",
+          "score": 1.0
+        },
+        "exact_baseline": "sour_cream",
+        "extracted": true
+      }
+    ]
+  },
+  "test": {
+    "receipts": 8,
+    "expected_item_lines": 29,
+    "true_positives": 29,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "extraction_precision": 1.0,
+    "extraction_recall": 1.0,
+    "matching_denominator_correctly_extracted_lines": 29,
+    "tfidf_top1_correct": 29,
+    "tfidf_top1_accuracy": 1.0,
+    "exact_top1_correct": 3,
+    "exact_top1_accuracy": 0.10344827586206896,
+    "end_to_end_correct_item_and_match_recall": 1.0,
+    "details": [
+      {
+        "receipt": "test01",
+        "line": 2,
+        "description": "2% MLK 1GAL",
+        "expected": "milk",
+        "suggestion": {
+          "id": "milk",
+          "name": "2% milk",
+          "score": 0.514353
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test01",
+        "line": 3,
+        "description": "LG WHT EGGS DZ",
+        "expected": "eggs",
+        "suggestion": {
+          "id": "eggs",
+          "name": "large eggs",
+          "score": 0.783009
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test01",
+        "line": 4,
+        "description": "ORG BABY SPINACH",
+        "expected": "spinach",
+        "suggestion": {
+          "id": "spinach",
+          "name": "baby spinach",
+          "score": 0.948462
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test02",
+        "line": 2,
+        "description": "GRK YOG VAN",
+        "expected": "yogurt",
+        "suggestion": {
+          "id": "yogurt",
+          "name": "Greek yogurt",
+          "score": 0.387877
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test02",
+        "line": 3,
+        "description": "CHEDDAR BLK",
+        "expected": "cheddar",
+        "suggestion": {
+          "id": "cheddar",
+          "name": "cheddar cheese",
+          "score": 0.69656
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test02",
+        "line": 4,
+        "description": "SALTD BUTTR",
+        "expected": "butter",
+        "suggestion": {
+          "id": "butter",
+          "name": "salted butter",
+          "score": 0.636256
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test03",
+        "line": 2,
+        "description": "BNLS CHKN BRST",
+        "expected": "chicken",
+        "suggestion": {
+          "id": "chicken",
+          "name": "chicken breast",
+          "score": 0.307501
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test03",
+        "line": 3,
+        "description": "SALMON FILLET",
+        "expected": "salmon",
+        "suggestion": {
+          "id": "salmon",
+          "name": "salmon fillet",
+          "score": 1.0
+        },
+        "exact_baseline": "salmon",
+        "extracted": true
+      },
+      {
+        "receipt": "test03",
+        "line": 4,
+        "description": "XTRA FIRM TOFU",
+        "expected": "tofu",
+        "suggestion": {
+          "id": "tofu",
+          "name": "firm tofu",
+          "score": 0.913626
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test03",
+        "line": 5,
+        "description": "LEAN GRND BEEF",
+        "expected": "beef",
+        "suggestion": {
+          "id": "beef",
+          "name": "ground beef",
+          "score": 0.817087
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test04",
+        "line": 2,
+        "description": "ENGLISH CUCUMBER",
+        "expected": "cucumber",
+        "suggestion": {
+          "id": "cucumber",
+          "name": "cucumber",
+          "score": 1.0
+        },
+        "exact_baseline": "cucumber",
+        "extracted": true
+      },
+      {
+        "receipt": "test04",
+        "line": 3,
+        "description": "BABY CARROT",
+        "expected": "carrots",
+        "suggestion": {
+          "id": "carrots",
+          "name": "baby carrots",
+          "score": 0.906999
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test04",
+        "line": 4,
+        "description": "BROCC FLORETS",
+        "expected": "broccoli",
+        "suggestion": {
+          "id": "broccoli",
+          "name": "broccoli",
+          "score": 0.787763
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test04",
+        "line": 5,
+        "description": "ROMAINE HRTS",
+        "expected": "lettuce",
+        "suggestion": {
+          "id": "lettuce",
+          "name": "romaine lettuce",
+          "score": 0.757392
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test05",
+        "line": 2,
+        "description": "STRAWBRY 1LB",
+        "expected": "strawberries",
+        "suggestion": {
+          "id": "strawberries",
+          "name": "strawberries",
+          "score": 0.607234
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test05",
+        "line": 3,
+        "description": "BLUEBERRIES PT",
+        "expected": "blueberries",
+        "suggestion": {
+          "id": "blueberries",
+          "name": "blueberries",
+          "score": 1.0
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test05",
+        "line": 4,
+        "description": "CHRY TOMATO",
+        "expected": "tomatoes",
+        "suggestion": {
+          "id": "tomatoes",
+          "name": "cherry tomatoes",
+          "score": 0.662559
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test05",
+        "line": 5,
+        "description": "SLICED MUSHROOM",
+        "expected": "mushrooms",
+        "suggestion": {
+          "id": "mushrooms",
+          "name": "white mushrooms",
+          "score": 0.932593
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test06",
+        "line": 2,
+        "description": "UNSWT ALMOND BEV",
+        "expected": "almond_milk",
+        "suggestion": {
+          "id": "almond_milk",
+          "name": "almond milk",
+          "score": 0.602398
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test06",
+        "line": 3,
+        "description": "CRM CHEESE SPRD",
+        "expected": "cream_cheese",
+        "suggestion": {
+          "id": "cream_cheese",
+          "name": "cream cheese",
+          "score": 0.682782
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test06",
+        "line": 4,
+        "description": "HUMMUS CLASSIC",
+        "expected": "hummus",
+        "suggestion": {
+          "id": "hummus",
+          "name": "classic hummus",
+          "score": 0.897847
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test06",
+        "line": 5,
+        "description": "ORANGE JCE NP",
+        "expected": "orange_juice",
+        "suggestion": {
+          "id": "orange_juice",
+          "name": "orange juice",
+          "score": 0.705689
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test07",
+        "line": 2,
+        "description": "WHL MILK GALLON",
+        "expected": "whole_milk",
+        "suggestion": {
+          "id": "whole_milk",
+          "name": "whole milk",
+          "score": 0.787752
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test07",
+        "line": 3,
+        "description": "DELI TURKEY SLCS",
+        "expected": "turkey",
+        "suggestion": {
+          "id": "turkey",
+          "name": "sliced turkey",
+          "score": 0.970748
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test07",
+        "line": 4,
+        "description": "MOZZARELLA SHRED",
+        "expected": "mozzarella",
+        "suggestion": {
+          "id": "mozzarella",
+          "name": "mozzarella cheese",
+          "score": 0.797095
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test07",
+        "line": 5,
+        "description": "CULT SOUR CREAM",
+        "expected": "sour_cream",
+        "suggestion": {
+          "id": "sour_cream",
+          "name": "sour cream",
+          "score": 0.86362
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test08",
+        "line": 2,
+        "description": "MLK",
+        "expected": "milk",
+        "suggestion": {
+          "id": "milk",
+          "name": "2% milk",
+          "score": 0.333333
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test08",
+        "line": 3,
+        "description": "CHK BRST",
+        "expected": "chicken",
+        "suggestion": {
+          "id": "chicken",
+          "name": "chicken breast",
+          "score": 0.242875
+        },
+        "exact_baseline": null,
+        "extracted": true
+      },
+      {
+        "receipt": "test08",
+        "line": 6,
+        "description": "GREEK YOGURT",
+        "expected": "yogurt",
+        "suggestion": {
+          "id": "yogurt",
+          "name": "Greek yogurt",
+          "score": 1.0
+        },
+        "exact_baseline": "yogurt",
+        "extracted": true
+      }
+    ]
+  },
+  "search": {
+    "inventory_items": 26,
+    "queries": 20,
+    "mean_precision_at_5": 0.25,
+    "mean_recall_at_5": 1.0,
+    "top1_hit_rate": 1.0,
+    "mean_precision_at_5_ceiling": 0.25,
+    "details": [
+      {
+        "query": "milk",
+        "relevant": [
+          "milk",
+          "whole_milk",
+          "almond_milk"
+        ],
+        "retrieved": [
+          "milk",
+          "whole_milk",
+          "almond_milk"
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.6
+      },
+      {
+        "query": "2 percent milk",
+        "relevant": [
+          "milk"
+        ],
+        "retrieved": [
+          "milk",
+          "whole_milk",
+          "almond_milk"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      },
+      {
+        "query": "whole milk",
+        "relevant": [
+          "whole_milk"
+        ],
+        "retrieved": [
+          "whole_milk",
+          "milk",
+          "almond_milk",
+          "mushrooms",
+          "mozzarella"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      },
+      {
+        "query": "almond beverage",
+        "relevant": [
+          "almond_milk"
+        ],
+        "retrieved": [
+          "almond_milk",
+          "beef",
+          "salmon",
+          "eggs",
+          "orange_juice"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      },
+      {
+        "query": "eggs",
+        "relevant": [
+          "eggs"
+        ],
+        "retrieved": [
+          "eggs"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      },
+      {
+        "query": "butter",
+        "relevant": [
+          "butter"
+        ],
+        "retrieved": [
+          "butter",
+          "cucumber"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      },
+      {
+        "query": "greek yogurt",
+        "relevant": [
+          "yogurt"
+        ],
+        "retrieved": [
+          "yogurt",
+          "beef"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      },
+      {
+        "query": "cheese",
+        "relevant": [
+          "cheddar",
+          "mozzarella",
+          "cream_cheese"
+        ],
+        "retrieved": [
+          "cream_cheese",
+          "cheddar",
+          "mozzarella",
+          "tomatoes",
+          "chicken"
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.6
+      },
+      {
+        "query": "chicken",
+        "relevant": [
+          "chicken"
+        ],
+        "retrieved": [
+          "chicken",
+          "cheddar",
+          "cream_cheese",
+          "tomatoes",
+          "mozzarella"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      },
+      {
+        "query": "turkey",
+        "relevant": [
+          "turkey"
+        ],
+        "retrieved": [
+          "turkey"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      },
+      {
+        "query": "beef",
+        "relevant": [
+          "beef"
+        ],
+        "retrieved": [
+          "beef"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      },
+      {
+        "query": "salmon",
+        "relevant": [
+          "salmon"
+        ],
+        "retrieved": [
+          "salmon",
+          "almond_milk",
+          "butter"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      },
+      {
+        "query": "tofu",
+        "relevant": [
+          "tofu"
+        ],
+        "retrieved": [
+          "tofu",
+          "tomatoes"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      },
+      {
+        "query": "spinach",
+        "relevant": [
+          "spinach"
+        ],
+        "retrieved": [
+          "spinach"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      },
+      {
+        "query": "broccoli",
+        "relevant": [
+          "broccoli"
+        ],
+        "retrieved": [
+          "broccoli",
+          "chicken"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      },
+      {
+        "query": "carrot",
+        "relevant": [
+          "carrots"
+        ],
+        "retrieved": [
+          "carrots"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      },
+      {
+        "query": "lettuce",
+        "relevant": [
+          "lettuce"
+        ],
+        "retrieved": [
+          "lettuce",
+          "orange_juice",
+          "salmon"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      },
+      {
+        "query": "berries",
+        "relevant": [
+          "strawberries",
+          "blueberries"
+        ],
+        "retrieved": [
+          "blueberries",
+          "strawberries",
+          "tomatoes",
+          "beef",
+          "cucumber"
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.4
+      },
+      {
+        "query": "orange juice",
+        "relevant": [
+          "orange_juice"
+        ],
+        "retrieved": [
+          "orange_juice",
+          "eggs",
+          "turkey",
+          "lettuce"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      },
+      {
+        "query": "hummus",
+        "relevant": [
+          "hummus"
+        ],
+        "retrieved": [
+          "hummus",
+          "mushrooms"
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "top1_relevant": true,
+        "precision_at_5_ceiling": 0.2
+      }
+    ]
+  }
+}

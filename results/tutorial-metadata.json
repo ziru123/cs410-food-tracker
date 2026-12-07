@@ -1,0 +1,59 @@
+{
+  "video_file": "food-tracker-tutorial.mp4",
+  "format": "H.264 MP4, 1920x1080,24fps, AAC narration",
+  "presentation": "Narrated screenshots and explanatory graphics; not a continuous screen recording",
+  "voice": "macOS Samantha, synthesized English narration",
+  "approx_duration_seconds": 279.71,
+  "chapters": [
+    {
+      "title": "From a receipt to a searchable inventory",
+      "start_seconds": 0,
+      "duration_seconds": 22.61
+    },
+    {
+      "title": "Start locally and choose a receipt",
+      "start_seconds": 22.61,
+      "duration_seconds": 22.279
+    },
+    {
+      "title": "Recognize text, then check it",
+      "start_seconds": 44.889,
+      "duration_seconds": 26.168
+    },
+    {
+      "title": "Review every suggested item",
+      "start_seconds": 71.057,
+      "duration_seconds": 25.509
+    },
+    {
+      "title": "Save, search, and keep the list current",
+      "start_seconds": 96.566,
+      "duration_seconds": 26.222
+    },
+    {
+      "title": "How grocery matching works",
+      "start_seconds": 122.789,
+      "duration_seconds": 28.743
+    },
+    {
+      "title": "Functional verification",
+      "start_seconds": 151.531,
+      "duration_seconds": 30.016
+    },
+    {
+      "title": "Testing public, real receipt scans",
+      "start_seconds": 181.547,
+      "duration_seconds": 35.82
+    },
+    {
+      "title": "What the results do not establish",
+      "start_seconds": 217.367,
+      "duration_seconds": 29.773
+    },
+    {
+      "title": "Reproduce the work",
+      "start_seconds": 247.139,
+      "duration_seconds": 32.571
+    }
+  ]
+}

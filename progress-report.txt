@@ -1,0 +1,34 @@
+Project Progress Report: Food Tracker with Receipt Text Extraction and Grocery Search
+Student / Project Coordinator: Ziru Ma (ziruma2)
+Course: CS410 Fall 2026
+Report date: December 6, 2026
+Tags: #project #progress #text-mining #information-retrieval #receipt-ocr #food-inventory
+
+Account Change Notice
+
+I can no longer log in to my previous TextData account and am using a new account for this update. This report continues the original proposal submitted under “ziru ma” on October 11, 2026:
+https://textdata.org/submissions/6acc6887a8567d79c2f73ac0
+
+1. Progress Made So Far
+
+A runnable, local Python command-line prototype has now been implemented for the receipt-text-to-inventory portion of the project. It extracts item descriptions and prices, filters common total/tax/payment lines, and supports explicit quantities. It ranks grocery-name suggestions using character 3–5 gram TF-IDF cosine similarity against a fixed catalog of 26 grocery items and aliases. An exact-string baseline uses the same catalog variants.
+
+The inventory is stored in SQLite. The implemented workflow supports previewing receipt items before import, accepting suggestions, correcting item names, entering use-by dates, searching active inventory, sorting by date, and marking items as used or discarded. Dates are supplied by the user rather than inferred from receipts. A reproducible demonstration exercises these operations, and all 12 functional tests passed, including tests of persistence, corrections, date validation, and the command-line workflow.
+
+An initial evaluation uses 16 clearly labeled synthetic receipt-text fixtures: 8 development receipts and 8 separate test receipts. On the test set, 28 of 29 labeled item lines were extracted, with one false positive and one false negative, giving 96.6% extraction precision and recall. Among the 28 correctly extracted items, the TF-IDF top-ranked suggestion was correct for 28/28, versus 3/28 (10.7%) for exact matching. These matching results are measured before the import similarity threshold.
+
+A separate search check used 20 authored queries over a synthetic inventory containing the 26 canonical catalog items. Mean Precision@5 was 0.25 and Recall@5 was 1.00. Because each query has only 1–3 relevant items, the average maximum possible Precision@5 is 0.25. These results are preliminary fixture checks, not validation on real receipts or independently collected user queries.
+
+2. Remaining Tasks
+
+The next steps are to integrate receipt-image OCR and a simple local web interface; collect and annotate the 30 real receipts planned in the proposal; evaluate on a real development/test split; and improve parsing of multi-line and weighted-item formats. Further work includes handling duplicate imports and out-of-catalog items, testing the search workflow with users, and preparing the public code repository and presentation video. OCR, the web interface, and real-receipt evaluation are not completed in this milestone.
+
+3. Challenges and Issues
+
+The synthetic challenge receipt exposed two concrete limitations: an item with its price on a separate line was missed, and a service-fee line was incorrectly extracted as a grocery item. These failures are retained in the recorded evaluation. Abbreviated names and ambiguous matches also require user review; similarity scores are not calibrated probabilities. The small, authored dataset limits conclusions about performance on real shopping receipts.
+
+The original-account access problem prevents updating the old proposal directly, so this report links back to it to preserve project continuity.
+
+Implementation Assistance and Evidence
+
+The prototype, initial fixtures, and tests were developed with AI assistance. The results above were obtained by executing the delivered code. The package includes source code, a README, labeled fixture data, functional tests, detailed evaluation output, and a demonstration transcript. No real receipt collection, user interviews, or independent student validation is claimed in this update.

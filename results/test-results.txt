@@ -1,0 +1,34 @@
+test_invalid_import_date_leaves_no_database (test_tracker.CommandLineTests.test_invalid_import_date_leaves_no_database) ... ok
+test_preview_then_import_search_and_correct (test_tracker.CommandLineTests.test_preview_then_import_search_and_correct) ... ok
+test_correction_date_and_status_workflow (test_tracker.InventoryTests.test_correction_date_and_status_workflow) ... ok
+test_invalid_changes_do_not_modify_inventory (test_tracker.InventoryTests.test_invalid_changes_do_not_modify_inventory) ... ok
+test_persistence_and_date_sorting (test_tracker.InventoryTests.test_persistence_and_date_sorting) ... ok
+test_search_empty_or_unknown_has_no_hits (test_tracker.InventoryTests.test_search_empty_or_unknown_has_no_hits) ... ok
+test_malformed_and_blank_lines (test_tracker.ReceiptTests.test_malformed_and_blank_lines) ... ok
+test_quantity_product_code_and_currency (test_tracker.ReceiptTests.test_quantity_product_code_and_currency) ... ok
+test_totals_payments_and_discounts_are_not_inventory (test_tracker.ReceiptTests.test_totals_payments_and_discounts_are_not_inventory) ... ok
+test_unknown_item_is_kept_for_review (test_tracker.ReceiptTests.test_unknown_item_is_kept_for_review) ... ok
+test_exact_and_similarity_match (test_tracker.RetrievalTests.test_exact_and_similarity_match) ... ok
+test_out_of_vocabulary_query_is_zero (test_tracker.RetrievalTests.test_out_of_vocabulary_query_is_zero) ... ok
+test_ocr_columns_are_grouped_by_geometry (test_web.ExtendedParserTests.test_ocr_columns_are_grouped_by_geometry) ... ok
+test_split_price_and_service_fee_regression (test_web.ExtendedParserTests.test_split_price_and_service_fee_regression) ... ok
+test_split_quantity_and_tax_suffix (test_web.ExtendedParserTests.test_split_quantity_and_tax_suffix) ... ok
+test_barcode_price_after_description_and_package_size (test_web.RealLayoutRegressionTests.test_barcode_price_after_description_and_package_size) ... ok
+test_multichar_tax_codes_and_currency (test_web.RealLayoutRegressionTests.test_multichar_tax_codes_and_currency) ... ok
+test_payment_variants_and_tax_amounts_are_excluded (test_web.RealLayoutRegressionTests.test_payment_variants_and_tax_amounts_are_excluded) ... ok
+test_price_already_present_does_not_swallow_standalone_amount (test_web.RealLayoutRegressionTests.test_price_already_present_does_not_swallow_standalone_amount) ... ok
+test_weighted_line_total_uses_preceding_name (test_web.RealLayoutRegressionTests.test_weighted_line_total_uses_preceding_name) ... ok
+test_duplicate_receipt_after_new_preview_is_rejected (test_web.WebTests.test_duplicate_receipt_after_new_preview_is_rejected) ... ok
+test_expired_draft_and_invalid_quantity (test_web.WebTests.test_expired_draft_and_invalid_quantity) ... ok
+test_home_session_and_preview_without_persistence (test_web.WebTests.test_home_session_and_preview_without_persistence) ... ok
+test_invalid_second_row_rolls_back_entire_import (test_web.WebTests.test_invalid_second_row_rolls_back_entire_import) ... ok
+test_invalid_upload_and_unknown_endpoint (test_web.WebTests.test_invalid_upload_and_unknown_endpoint) ... ok
+test_local_host_origin_and_token_checks (test_web.WebTests.test_local_host_origin_and_token_checks) ... ok
+test_manual_item_and_reject_empty_import (test_web.WebTests.test_manual_item_and_reject_empty_import) ... ok
+test_ocr_endpoint_deletes_upload_after_recognition (test_web.WebTests.test_ocr_endpoint_deletes_upload_after_recognition) ... ok
+test_review_import_search_edit_status_restore (test_web.WebTests.test_review_import_search_edit_status_restore) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 4.979s
+
+OK

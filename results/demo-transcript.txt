@@ -1,0 +1,336 @@
+Food Tracker reproducible demonstration
+Data: synthetic demo receipt; no real receipt or OCR.
+
+$ python3 food_tracker.py --db <temporary-db> import data/demo_receipt.txt
+{
+  "saved": false,
+  "items": [
+    {
+      "line_number": 2,
+      "raw_line": "2% MLK 1GAL 3.79",
+      "description": "2% MLK 1GAL",
+      "quantity": 1,
+      "price_cents": 379,
+      "suggested_name": "2% milk",
+      "needs_review": true,
+      "candidates": [
+        {
+          "id": "milk",
+          "name": "2% milk",
+          "score": 0.514353
+        },
+        {
+          "id": "whole_milk",
+          "name": "whole milk",
+          "score": 0.10412
+        },
+        {
+          "id": "almond_milk",
+          "name": "almond milk",
+          "score": 0.052028
+        }
+      ]
+    },
+    {
+      "line_number": 3,
+      "raw_line": "LG WHT EGGS DZ 3.19",
+      "description": "LG WHT EGGS DZ",
+      "quantity": 1,
+      "price_cents": 319,
+      "suggested_name": "large eggs",
+      "needs_review": true,
+      "candidates": [
+        {
+          "id": "eggs",
+          "name": "large eggs",
+          "score": 0.783009
+        },
+        {
+          "id": "whole_milk",
+          "name": "whole milk",
+          "score": 0.048277
+        },
+        {
+          "id": "mushrooms",
+          "name": "white mushrooms",
+          "score": 0.036605
+        }
+      ]
+    },
+    {
+      "line_number": 4,
+      "raw_line": "ORG BABY SPINACH 2.99",
+      "description": "ORG BABY SPINACH",
+      "quantity": 1,
+      "price_cents": 299,
+      "suggested_name": "baby spinach",
+      "needs_review": true,
+      "candidates": [
+        {
+          "id": "spinach",
+          "name": "baby spinach",
+          "score": 0.948462
+        },
+        {
+          "id": "carrots",
+          "name": "baby carrots",
+          "score": 0.231608
+        },
+        {
+          "id": "orange_juice",
+          "name": "orange juice",
+          "score": 0.025958
+        }
+      ]
+    }
+  ]
+}
+
+$ python3 food_tracker.py --db <temporary-db> import data/demo_receipt.txt --accept
+{
+  "saved": true,
+  "items": [
+    {
+      "line_number": 2,
+      "raw_line": "2% MLK 1GAL 3.79",
+      "description": "2% MLK 1GAL",
+      "quantity": 1,
+      "price_cents": 379,
+      "suggested_name": "2% milk",
+      "needs_review": true,
+      "candidates": [
+        {
+          "id": "milk",
+          "name": "2% milk",
+          "score": 0.514353
+        },
+        {
+          "id": "whole_milk",
+          "name": "whole milk",
+          "score": 0.10412
+        },
+        {
+          "id": "almond_milk",
+          "name": "almond milk",
+          "score": 0.052028
+        }
+      ],
+      "inventory_id": 1
+    },
+    {
+      "line_number": 3,
+      "raw_line": "LG WHT EGGS DZ 3.19",
+      "description": "LG WHT EGGS DZ",
+      "quantity": 1,
+      "price_cents": 319,
+      "suggested_name": "large eggs",
+      "needs_review": true,
+      "candidates": [
+        {
+          "id": "eggs",
+          "name": "large eggs",
+          "score": 0.783009
+        },
+        {
+          "id": "whole_milk",
+          "name": "whole milk",
+          "score": 0.048277
+        },
+        {
+          "id": "mushrooms",
+          "name": "white mushrooms",
+          "score": 0.036605
+        }
+      ],
+      "inventory_id": 2
+    },
+    {
+      "line_number": 4,
+      "raw_line": "ORG BABY SPINACH 2.99",
+      "description": "ORG BABY SPINACH",
+      "quantity": 1,
+      "price_cents": 299,
+      "suggested_name": "baby spinach",
+      "needs_review": true,
+      "candidates": [
+        {
+          "id": "spinach",
+          "name": "baby spinach",
+          "score": 0.948462
+        },
+        {
+          "id": "carrots",
+          "name": "baby carrots",
+          "score": 0.231608
+        },
+        {
+          "id": "orange_juice",
+          "name": "orange juice",
+          "score": 0.025958
+        }
+      ],
+      "inventory_id": 3
+    }
+  ]
+}
+
+$ python3 food_tracker.py --db <temporary-db> update 1 --name 2% milk, one gallon --use-by 2026-12-12
+{
+  "updated_id": 1
+}
+
+$ python3 food_tracker.py --db <temporary-db> update 3 --use-by 2026-12-08
+{
+  "updated_id": 3
+}
+
+$ python3 food_tracker.py --db <temporary-db> list
+[
+  {
+    "id": 3,
+    "name": "baby spinach",
+    "catalog_id": "spinach",
+    "raw_description": "ORG BABY SPINACH",
+    "quantity": 1,
+    "line_price_cents": 299,
+    "use_by": "2026-12-08",
+    "status": "active",
+    "source": "data/demo_receipt.txt",
+    "source_line": 4,
+    "created_at": "2026-12-07 02:22:33"
+  },
+  {
+    "id": 1,
+    "name": "2% milk, one gallon",
+    "catalog_id": null,
+    "raw_description": "2% MLK 1GAL",
+    "quantity": 1,
+    "line_price_cents": 379,
+    "use_by": "2026-12-12",
+    "status": "active",
+    "source": "data/demo_receipt.txt",
+    "source_line": 2,
+    "created_at": "2026-12-07 02:22:33"
+  },
+  {
+    "id": 2,
+    "name": "large eggs",
+    "catalog_id": "eggs",
+    "raw_description": "LG WHT EGGS DZ",
+    "quantity": 1,
+    "line_price_cents": 319,
+    "use_by": null,
+    "status": "active",
+    "source": "data/demo_receipt.txt",
+    "source_line": 3,
+    "created_at": "2026-12-07 02:22:33"
+  }
+]
+
+$ python3 food_tracker.py --db <temporary-db> search milk
+[
+  {
+    "id": 1,
+    "name": "2% milk, one gallon",
+    "catalog_id": null,
+    "raw_description": "2% MLK 1GAL",
+    "quantity": 1,
+    "line_price_cents": 379,
+    "use_by": "2026-12-12",
+    "status": "active",
+    "source": "data/demo_receipt.txt",
+    "source_line": 2,
+    "created_at": "2026-12-07 02:22:33",
+    "score": 0.34977
+  }
+]
+
+$ python3 food_tracker.py --db <temporary-db> search spinach
+[
+  {
+    "id": 3,
+    "name": "baby spinach",
+    "catalog_id": "spinach",
+    "raw_description": "ORG BABY SPINACH",
+    "quantity": 1,
+    "line_price_cents": 299,
+    "use_by": "2026-12-08",
+    "status": "active",
+    "source": "data/demo_receipt.txt",
+    "source_line": 4,
+    "created_at": "2026-12-07 02:22:33",
+    "score": 0.67695
+  }
+]
+
+$ python3 food_tracker.py --db <temporary-db> update 2 --status used
+{
+  "updated_id": 2
+}
+
+$ python3 food_tracker.py --db <temporary-db> update 3 --status discarded
+{
+  "updated_id": 3
+}
+
+$ python3 food_tracker.py --db <temporary-db> list
+[
+  {
+    "id": 1,
+    "name": "2% milk, one gallon",
+    "catalog_id": null,
+    "raw_description": "2% MLK 1GAL",
+    "quantity": 1,
+    "line_price_cents": 379,
+    "use_by": "2026-12-12",
+    "status": "active",
+    "source": "data/demo_receipt.txt",
+    "source_line": 2,
+    "created_at": "2026-12-07 02:22:33"
+  }
+]
+
+$ python3 food_tracker.py --db <temporary-db> list --all
+[
+  {
+    "id": 3,
+    "name": "baby spinach",
+    "catalog_id": "spinach",
+    "raw_description": "ORG BABY SPINACH",
+    "quantity": 1,
+    "line_price_cents": 299,
+    "use_by": "2026-12-08",
+    "status": "discarded",
+    "source": "data/demo_receipt.txt",
+    "source_line": 4,
+    "created_at": "2026-12-07 02:22:33"
+  },
+  {
+    "id": 1,
+    "name": "2% milk, one gallon",
+    "catalog_id": null,
+    "raw_description": "2% MLK 1GAL",
+    "quantity": 1,
+    "line_price_cents": 379,
+    "use_by": "2026-12-12",
+    "status": "active",
+    "source": "data/demo_receipt.txt",
+    "source_line": 2,
+    "created_at": "2026-12-07 02:22:33"
+  },
+  {
+    "id": 2,
+    "name": "large eggs",
+    "catalog_id": "eggs",
+    "raw_description": "LG WHT EGGS DZ",
+    "quantity": 1,
+    "line_price_cents": 319,
+    "use_by": null,
+    "status": "used",
+    "source": "data/demo_receipt.txt",
+    "source_line": 3,
+    "created_at": "2026-12-07 02:22:33"
+  }
+]
+
+PASS: preview made no database; import, correction, date ordering, search, and item status workflow completed.

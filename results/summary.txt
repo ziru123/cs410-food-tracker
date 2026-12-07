@@ -1,0 +1,40 @@
+{
+  "development": {
+    "receipts": 8,
+    "expected_item_lines": 26,
+    "true_positives": 26,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "extraction_precision": 1.0,
+    "extraction_recall": 1.0,
+    "matching_denominator_correctly_extracted_lines": 26,
+    "tfidf_top1_correct": 26,
+    "tfidf_top1_accuracy": 1.0,
+    "exact_top1_correct": 24,
+    "exact_top1_accuracy": 0.9230769230769231,
+    "end_to_end_correct_item_and_match_recall": 1.0
+  },
+  "test": {
+    "receipts": 8,
+    "expected_item_lines": 29,
+    "true_positives": 29,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "extraction_precision": 1.0,
+    "extraction_recall": 1.0,
+    "matching_denominator_correctly_extracted_lines": 29,
+    "tfidf_top1_correct": 29,
+    "tfidf_top1_accuracy": 1.0,
+    "exact_top1_correct": 3,
+    "exact_top1_accuracy": 0.10344827586206896,
+    "end_to_end_correct_item_and_match_recall": 1.0
+  },
+  "search": {
+    "inventory_items": 26,
+    "queries": 20,
+    "mean_precision_at_5": 0.25,
+    "mean_recall_at_5": 1.0,
+    "top1_hit_rate": 1.0,
+    "mean_precision_at_5_ceiling": 0.25
+  }
+}

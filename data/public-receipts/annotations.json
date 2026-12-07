@@ -1,0 +1,824 @@
+{
+  "provenance": "AI visually transcribed food/drink rows from rendered public receipt scans before viewing OCR output. Not independent human labels. Labels may contain errors; student review remains necessary.",
+  "policy": "Positive-priced food/drink lines including paid modifiers. Exclude deposits, shopping bags, totals, taxes, discounts, payments, zero-priced modifiers. Score line totals; quantity and currency conversion not evaluated.",
+  "receipts": [
+    {
+      "id": "r01",
+      "scored": true,
+      "items": [
+        {
+          "description": "PURELEAF THE GL. FR.NET.BIO.",
+          "price_cents": 299
+        },
+        {
+          "description": "SALADE DE FRUITS DE LUXE",
+          "price_cents": 449
+        },
+        {
+          "description": "TARTE TOURBILLON SUCRE CREME",
+          "price_cents": 679
+        },
+        {
+          "description": "BAGUETTE ITAL.",
+          "price_cents": 499
+        }
+      ]
+    },
+    {
+      "id": "r02",
+      "scored": true,
+      "items": [
+        {
+          "description": "PURELEAF THE GL. FR.NET.BIO.",
+          "price_cents": 299
+        },
+        {
+          "description": "SALADE DE FRUITS DE LUXE",
+          "price_cents": 499
+        },
+        {
+          "description": "BAGUETTE ITAL.",
+          "price_cents": 499
+        }
+      ]
+    },
+    {
+      "id": "r03",
+      "scored": true,
+      "items": [
+        {
+          "description": "Snappers Peanut Btr",
+          "price_cents": 449
+        },
+        {
+          "description": "Pine-berry",
+          "price_cents": 582
+        }
+      ]
+    },
+    {
+      "id": "r04",
+      "scored": true,
+      "items": [
+        {
+          "description": "WT HOT BAR",
+          "price_cents": 1291
+        },
+        {
+          "description": "APPLE SLS 2PK",
+          "price_cents": 569
+        },
+        {
+          "description": "BDRCYN KTL PTA CHP",
+          "price_cents": 350
+        },
+        {
+          "description": "CARIBBEAN CUP",
+          "price_cents": 503
+        }
+      ]
+    },
+    {
+      "id": "r05",
+      "scored": true,
+      "items": [
+        {
+          "description": "HRDBT SWEET POTATO",
+          "price_cents": 469
+        },
+        {
+          "description": "CARIBBEAN CUP",
+          "price_cents": 460
+        },
+        {
+          "description": "ANNIE RICE CHDR PA",
+          "price_cents": 250
+        },
+        {
+          "description": "ANNIE RICE CHDR PA",
+          "price_cents": 250
+        },
+        {
+          "description": "ANNIE RICE CHDR PA",
+          "price_cents": 250
+        },
+        {
+          "description": "CRISP RSPBRY RHBRB",
+          "price_cents": 699
+        }
+      ]
+    },
+    {
+      "id": "r06",
+      "scored": true,
+      "items": [
+        {
+          "description": "BLBRY B MNSTR",
+          "price_cents": 299
+        },
+        {
+          "description": "CLASSIC ITALIAN SA",
+          "price_cents": 599
+        }
+      ]
+    },
+    {
+      "id": "r07",
+      "scored": true,
+      "items": [
+        {
+          "description": "C.GEYSR ALP SPRNG",
+          "price_cents": 198
+        },
+        {
+          "description": "ITOEN JP OI OCHA GREEN TEA 16.9OZ",
+          "price_cents": 199
+        },
+        {
+          "description": "FRESH N READY DD PITA HAM CHS 7OZ",
+          "price_cents": 429
+        }
+      ]
+    },
+    {
+      "id": "r08",
+      "scored": true,
+      "items": [
+        {
+          "description": "CHOC CHIP RNDS BAG",
+          "price_cents": 130
+        },
+        {
+          "description": "CP LBU HAM CHSE PICK",
+          "price_cents": 265
+        },
+        {
+          "description": "MELON & GRAPE",
+          "price_cents": 200
+        },
+        {
+          "description": "MARS REFIL SPORTSCAP",
+          "price_cents": 140
+        },
+        {
+          "description": "OASIS",
+          "price_cents": 145
+        },
+        {
+          "description": "CP LBU HAM CHSE PICK",
+          "price_cents": 265
+        }
+      ]
+    },
+    {
+      "id": "r09",
+      "scored": true,
+      "items": [
+        {
+          "description": "GE OAT/RAIS CKIE 10.6",
+          "price_cents": 409
+        },
+        {
+          "description": "AQFNA WATER 12PK 16.9",
+          "price_cents": 529
+        }
+      ]
+    },
+    {
+      "id": "r10",
+      "scored": true,
+      "items": [
+        {
+          "description": "SAHALE TANGERINE",
+          "price_cents": 125
+        },
+        {
+          "description": "COOKIES OATMEAL RAAC",
+          "price_cents": 499
+        },
+        {
+          "description": "KIWI PINEAPPLE",
+          "price_cents": 499
+        }
+      ]
+    },
+    {
+      "id": "r11",
+      "scored": true,
+      "items": [
+        {
+          "description": "CC SEA SALT WAVE",
+          "price_cents": 379
+        },
+        {
+          "description": "OAT AND FRUIT BITE",
+          "price_cents": 600
+        },
+        {
+          "description": "MIXED BERRY BOWL",
+          "price_cents": 699
+        }
+      ]
+    },
+    {
+      "id": "r12",
+      "scored": true,
+      "items": [
+        {
+          "description": "TATES BAKE SHOP OTML RSN CKS 7OZ",
+          "price_cents": 599
+        }
+      ]
+    },
+    {
+      "id": "r13",
+      "scored": true,
+      "items": [
+        {
+          "description": "CUT MIXED FRUIT 9OZ",
+          "price_cents": 399
+        },
+        {
+          "description": "F/LAY RUFFLES REGULAR 9OZ",
+          "price_cents": 429
+        }
+      ]
+    },
+    {
+      "id": "r14",
+      "scored": true,
+      "items": [
+        {
+          "description": "F/LAY LAYS DILL PICKLE 7.75OZ",
+          "price_cents": 349
+        },
+        {
+          "description": "KANANI JUMBO SANDWICH HAM&CHEESE",
+          "price_cents": 499
+        }
+      ]
+    },
+    {
+      "id": "r15",
+      "scored": true,
+      "items": [
+        {
+          "description": "SIMPLY LIMEADE ALL NATURAL 11.5OZ",
+          "price_cents": 179
+        },
+        {
+          "description": "BON APPETIT CHES COFFEE CAKE4.25Z",
+          "price_cents": 199
+        },
+        {
+          "description": "BON APPETIT CRUMB DONUTS",
+          "price_cents": 199
+        }
+      ]
+    },
+    {
+      "id": "r16",
+      "scored": true,
+      "items": [
+        {
+          "description": "FRESH N READY SLB SNDWH HM 8.5OZ",
+          "price_cents": 499
+        },
+        {
+          "description": "HAWAIIAN ORIGINAL CHIPS 5OZ",
+          "price_cents": 219
+        },
+        {
+          "description": "CALBEE SNAPEA BLK PEPPER 3OZ",
+          "price_cents": 279
+        }
+      ]
+    },
+    {
+      "id": "r17",
+      "scored": true,
+      "items": [
+        {
+          "description": "BERRY AND MANGO",
+          "price_cents": 701
+        },
+        {
+          "description": "SCHG SCONE RSPBRY",
+          "price_cents": 599
+        },
+        {
+          "description": "HOT BAR",
+          "price_cents": 939
+        }
+      ]
+    },
+    {
+      "id": "r18",
+      "scored": false,
+      "items": [
+        {
+          "description": "BERRY AND MANGO",
+          "price_cents": 701
+        },
+        {
+          "description": "SCHG SCONE RSPBRY",
+          "price_cents": 599
+        },
+        {
+          "description": "HOT BAR",
+          "price_cents": 939
+        }
+      ]
+    },
+    {
+      "id": "r19",
+      "scored": true,
+      "items": [
+        {
+          "description": "LAGUN IPA BTL",
+          "price_cents": 509
+        },
+        {
+          "description": "LAGUN IPA BTL",
+          "price_cents": 509
+        },
+        {
+          "description": "SAM ADAMS BRW",
+          "price_cents": 749
+        },
+        {
+          "description": "GOOSE IPA BRW",
+          "price_cents": 749
+        },
+        {
+          "description": "CLS SAMP COMBO",
+          "price_cents": 1349
+        },
+        {
+          "description": "CHX PARMESAN",
+          "price_cents": 1449
+        },
+        {
+          "description": "GRCRSP& 6OZSTK",
+          "price_cents": 1999
+        },
+        {
+          "description": "BBQ BRSK TACO",
+          "price_cents": 1099
+        },
+        {
+          "description": "NA STR LM QNCHR",
+          "price_cents": 399
+        },
+        {
+          "description": "LAGUN IPA BTL",
+          "price_cents": 509
+        },
+        {
+          "description": "SAM SEAS BRW",
+          "price_cents": 749
+        },
+        {
+          "description": "GOOSE IPA BRW",
+          "price_cents": 749
+        },
+        {
+          "description": "SAM ADAMS BRW",
+          "price_cents": 749
+        }
+      ]
+    },
+    {
+      "id": "r20",
+      "scored": true,
+      "items": [
+        {
+          "description": "Corona",
+          "price_cents": 700
+        },
+        {
+          "description": "Weihenstephaner",
+          "price_cents": 1800
+        },
+        {
+          "description": "Dogfish 90 IPA",
+          "price_cents": 1100
+        },
+        {
+          "description": "Sam Smith Cider",
+          "price_cents": 900
+        },
+        {
+          "description": "Outlaw Mlk Stout",
+          "price_cents": 1800
+        },
+        {
+          "description": "Hitachino Nest",
+          "price_cents": 1300
+        }
+      ]
+    },
+    {
+      "id": "r21",
+      "scored": true,
+      "items": [
+        {
+          "description": "Wing Basket",
+          "price_cents": 1200
+        },
+        {
+          "description": "Beerhaus Burger",
+          "price_cents": 1200
+        },
+        {
+          "description": "French Fries",
+          "price_cents": 600
+        },
+        {
+          "description": "Pretzel",
+          "price_cents": 800
+        }
+      ]
+    },
+    {
+      "id": "r22",
+      "scored": true,
+      "items": [
+        {
+          "description": "DBL ShackBurger",
+          "price_cents": 869
+        },
+        {
+          "description": "Bacon Cheese Fries",
+          "price_cents": 489
+        },
+        {
+          "description": "Shake",
+          "price_cents": 549
+        }
+      ]
+    },
+    {
+      "id": "r23",
+      "scored": true,
+      "items": [
+        {
+          "description": "Bacon_Chz Burger",
+          "price_cents": 975
+        },
+        {
+          "description": "French_Fries",
+          "price_cents": 325
+        },
+        {
+          "description": "Vanilla_Shake",
+          "price_cents": 625
+        }
+      ]
+    },
+    {
+      "id": "r24",
+      "scored": true,
+      "items": [
+        {
+          "description": "GOOSE IPA",
+          "price_cents": 4500
+        },
+        {
+          "description": "HEFEWEIZEN",
+          "price_cents": 6000
+        },
+        {
+          "description": "TUNA TARTARE",
+          "price_cents": 5200
+        },
+        {
+          "description": "SALMON",
+          "price_cents": 4600
+        },
+        {
+          "description": "CHICKEN",
+          "price_cents": 3900
+        },
+        {
+          "description": "BONELESS RIBEYE",
+          "price_cents": 13000
+        },
+        {
+          "description": "DOM NY STRIP",
+          "price_cents": 19600
+        },
+        {
+          "description": "NEW YORK",
+          "price_cents": 13800
+        },
+        {
+          "description": "LYONNAISE",
+          "price_cents": 1500
+        },
+        {
+          "description": "SW FRIES",
+          "price_cents": 1400
+        },
+        {
+          "description": "POTATO ROSTI",
+          "price_cents": 3200
+        },
+        {
+          "description": "MAC & CHEESE",
+          "price_cents": 1400
+        },
+        {
+          "description": "POT GRATIN",
+          "price_cents": 1400
+        },
+        {
+          "description": "WILD MUSHROOMS",
+          "price_cents": 1800
+        },
+        {
+          "description": "POT PUREE",
+          "price_cents": 1400
+        },
+        {
+          "description": "BELVEDERE",
+          "price_cents": 1500
+        },
+        {
+          "description": "BLANTONS SB",
+          "price_cents": 3350
+        },
+        {
+          "description": "ESPRESSO",
+          "price_cents": 1950
+        }
+      ]
+    },
+    {
+      "id": "r25",
+      "scored": false,
+      "items": [
+        {
+          "description": "GOOSE IPA",
+          "price_cents": 4500
+        },
+        {
+          "description": "HEFEWEIZEN",
+          "price_cents": 6000
+        },
+        {
+          "description": "TUNA TARTARE",
+          "price_cents": 5200
+        },
+        {
+          "description": "SALMON",
+          "price_cents": 4600
+        },
+        {
+          "description": "CHICKEN",
+          "price_cents": 3900
+        },
+        {
+          "description": "BONELESS RIBEYE",
+          "price_cents": 13000
+        },
+        {
+          "description": "DOM NY STRIP",
+          "price_cents": 19600
+        },
+        {
+          "description": "NEW YORK",
+          "price_cents": 13800
+        },
+        {
+          "description": "LYONNAISE",
+          "price_cents": 1500
+        },
+        {
+          "description": "SW FRIES",
+          "price_cents": 1400
+        },
+        {
+          "description": "POTATO ROSTI",
+          "price_cents": 3200
+        },
+        {
+          "description": "MAC & CHEESE",
+          "price_cents": 1400
+        },
+        {
+          "description": "POT GRATIN",
+          "price_cents": 1400
+        },
+        {
+          "description": "WILD MUSHROOMS",
+          "price_cents": 1800
+        },
+        {
+          "description": "POT PUREE",
+          "price_cents": 1400
+        },
+        {
+          "description": "BELVEDERE",
+          "price_cents": 1500
+        },
+        {
+          "description": "BLANTONS SB",
+          "price_cents": 3350
+        },
+        {
+          "description": "ESPRESSO",
+          "price_cents": 1950
+        }
+      ]
+    },
+    {
+      "id": "r26",
+      "scored": false,
+      "items": [
+        {
+          "description": "2/3 Hazy Jane BrewDog",
+          "price_cents": 585
+        },
+        {
+          "description": "1/2 Gose Lost Nation",
+          "price_cents": 505
+        },
+        {
+          "description": "Jackpot burger",
+          "price_cents": 1050
+        },
+        {
+          "description": "Fries SIDE",
+          "price_cents": 250
+        },
+        {
+          "description": "Patriot Burger",
+          "price_cents": 950
+        },
+        {
+          "description": "Fries SIDE",
+          "price_cents": 250
+        },
+        {
+          "description": "PNT Punk IPA",
+          "price_cents": 560
+        }
+      ]
+    },
+    {
+      "id": "r27",
+      "scored": true,
+      "items": [
+        {
+          "description": "Medium Meal",
+          "price_cents": 1200
+        },
+        {
+          "description": "Stir Fried Beef MED",
+          "price_cents": 25
+        },
+        {
+          "description": "Pepsi 500 ml",
+          "price_cents": 380
+        }
+      ]
+    },
+    {
+      "id": "r28",
+      "scored": true,
+      "items": [
+        {
+          "description": "BC",
+          "price_cents": 895
+        },
+        {
+          "description": "Five Guys Fries",
+          "price_cents": 450
+        },
+        {
+          "description": "Soda",
+          "price_cents": 325
+        },
+        {
+          "description": "CB",
+          "price_cents": 795
+        },
+        {
+          "description": "Five Guys Fries",
+          "price_cents": 450
+        },
+        {
+          "description": "Soda",
+          "price_cents": 325
+        }
+      ]
+    },
+    {
+      "id": "r29",
+      "scored": true,
+      "items": [
+        {
+          "description": "Lamb Shank",
+          "price_cents": 1500
+        },
+        {
+          "description": "Boar Sausage",
+          "price_cents": 1200
+        },
+        {
+          "description": "Stewarts Edinburgh Gold",
+          "price_cents": 400
+        },
+        {
+          "description": "Robert Burns Ale",
+          "price_cents": 900
+        },
+        {
+          "description": "Belhaven Craft Pilsner",
+          "price_cents": 400
+        },
+        {
+          "description": "Sticky Toffee",
+          "price_cents": 1000
+        }
+      ]
+    },
+    {
+      "id": "r30",
+      "scored": true,
+      "items": [
+        {
+          "description": "Guinness Keg",
+          "price_cents": 1700
+        },
+        {
+          "description": "Steak Ale Pie",
+          "price_cents": 1100
+        },
+        {
+          "description": "Chicken Mush Pie",
+          "price_cents": 1100
+        }
+      ]
+    },
+    {
+      "id": "r31",
+      "scored": true,
+      "items": [
+        {
+          "description": "MAC MAIN",
+          "price_cents": 995
+        },
+        {
+          "description": "FISH & CHIPS",
+          "price_cents": 1095
+        },
+        {
+          "description": "Bell field ipa (4 @4.60)",
+          "price_cents": 1840
+        },
+        {
+          "description": "Guinness Pt (2 @4.80)",
+          "price_cents": 960
+        }
+      ]
+    },
+    {
+      "id": "r32",
+      "scored": true,
+      "items": [
+        {
+          "description": "Great Basin Dr",
+          "price_cents": 750
+        },
+        {
+          "description": "Louisiana Chicken Pasta",
+          "price_cents": 1850
+        },
+        {
+          "description": "Blue Moon Draft",
+          "price_cents": 750
+        },
+        {
+          "description": "Original Cheesecake",
+          "price_cents": 795
+        }
+      ]
+    },
+    {
+      "id": "r33",
+      "scored": true,
+      "items": [
+        {
+          "description": "Farmhouse GC",
+          "price_cents": 975
+        },
+        {
+          "description": "House Made Lemonade",
+          "price_cents": 295
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "provenance": "20 authored lexical queries and relevance labels for a synthetic inventory with one active item for each catalog entry. This is a smoke-test benchmark, not user-query research or real-world validation.",
+  "queries": [
+    {"query":"milk", "relevant":["milk","whole_milk","almond_milk"]},
+    {"query":"2 percent milk", "relevant":["milk"]},
+    {"query":"whole milk", "relevant":["whole_milk"]},
+    {"query":"almond beverage", "relevant":["almond_milk"]},
+    {"query":"eggs", "relevant":["eggs"]},
+    {"query":"butter", "relevant":["butter"]},
+    {"query":"greek yogurt", "relevant":["yogurt"]},
+    {"query":"cheese", "relevant":["cheddar","mozzarella","cream_cheese"]},
+    {"query":"chicken", "relevant":["chicken"]},
+    {"query":"turkey", "relevant":["turkey"]},
+    {"query":"beef", "relevant":["beef"]},
+    {"query":"salmon", "relevant":["salmon"]},
+    {"query":"tofu", "relevant":["tofu"]},
+    {"query":"spinach", "relevant":["spinach"]},
+    {"query":"broccoli", "relevant":["broccoli"]},
+    {"query":"carrot", "relevant":["carrots"]},
+    {"query":"lettuce", "relevant":["lettuce"]},
+    {"query":"berries", "relevant":["strawberries","blueberries"]},
+    {"query":"orange juice", "relevant":["orange_juice"]},
+    {"query":"hummus", "relevant":["hummus"]}
+  ]
+}
