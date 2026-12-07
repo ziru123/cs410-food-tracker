@@ -1,0 +1,84 @@
+# Final Project Report — December 7, 2026
+
+**Project:** Food Tracker with Receipt Text Extraction and Grocery Search  
+**Team Member / Coordinator:** Ziru Ma (ziruma2)  
+**Course:** CS410 Fall 2026  
+**Tags:** #project #report #progress #text-mining #information-retrieval #receipt-ocr #food-inventory
+
+## Account continuity
+
+My original TextData account, displayed as “ziru ma,” is no longer accessible. This replacement-account post continues the [original project proposal](https://textdata.org/submissions/6acc6887a8567d79c2f73ac0) submitted on October 11, 2026. I cannot edit that old-account proposal directly. The earlier progress milestone is retained below; this dated final update describes the newer implementation and supersedes its remaining-work statements where indicated.
+
+## Project Code + Documentation Submission Link
+
+[Public GitHub repository](https://github.com/ziru123/cs410-food-tracker)
+
+[Installation, usage, methods, and reproducibility](https://github.com/ziru123/cs410-food-tracker/blob/main/README.md)  
+[Detailed implementation and evaluation report](https://github.com/ziru123/cs410-food-tracker/blob/main/docs/final-project-report.txt)
+
+## Project Presentation Submission Link
+
+[Video tutorial — MP4, approximately 4 minutes 40 seconds](https://github.com/ziru123/cs410-food-tracker/blob/main/presentation/food-tracker-tutorial.mp4)  
+[Direct video download](https://raw.githubusercontent.com/ziru123/cs410-food-tracker/main/presentation/food-tracker-tutorial.mp4)  
+[English captions](https://github.com/ziru123/cs410-food-tracker/blob/main/presentation/food-tracker-tutorial.srt)
+
+The tutorial uses screenshots from the tested application and explanatory graphics with synthesized English narration. It is not a continuous screen recording or the student's recorded voice. The final Coursera assignment instructions permit a presentation file or video link in GitHub.
+
+## Completed implementation
+
+The application now includes real on-device Apple Vision OCR on macOS and a local browser interface. Users upload an image or paste text, review/correct suggested items, exclude unwanted rows, add missed items, and save a reviewed batch to SQLite. Inventory supports search, manually entered use-by dates, corrections, used/discarded statuses, and restoration. Receipt imports are atomic and use normalized text fingerprints for duplicate rejection.
+
+Parsing supports common adjacent description/price, barcode/price, and weighted-line layouts. Grocery suggestions use character 3–5 gram TF-IDF and cosine similarity against a fixed 26-item catalog and aliases, with exact-string matching as a baseline. The project uses the operating system's OCR model; it does not train a new OCR model. Similarity scores are not probabilities, and the catalog does not cover every product.
+
+## Executed validation and results
+
+- All 29 functional tests passed, including from a fresh public GitHub clone on December 7. They cover parsing, persistence, correction, status changes, HTTP review/import, transaction rollback, and duplicate rejection.
+- A separate actual Apple Vision smoke test recovered all three intended items and prices from one synthetic receipt image. This is integration evidence, not real-world accuracy.
+- The original synthetic test split now recovers 29/29 labeled rows after fixes. Those failures informed changes, so current scores are regression evidence. The earlier 28/29 milestone results remain archived.
+- A separate exploratory study scored 30 distinct legible public receipt scans (17 retail and 13 restaurant) from the CC0 JensWalter/my-receipts collection. AI visual annotations identify 127 positive-priced food/drink rows.
+- Before parser fixes, 91/127 rows were recovered: precision 63.19%, recall 71.65%. After fixes, 117/127 were recovered with 18 false positives and 10 false negatives: precision 86.67%, recall 92.13%. Seventeen of 30 receipts were entirely correct by the documented item-and-price metric.
+
+The improved public-receipt scores are post-hoc regression results, not an independent held-out test. Source selection, three exclusions, replacement scans, pinned source revision, annotations, matching protocol, baseline parser, and per-receipt results are included in the repository. No OCR character-accuracy or real-receipt catalog-mapping accuracy claim is made.
+
+## Scope changes, limitations, and assistance
+
+The public scans are not the student's own purchases. Labels were produced by AI visual review and have not received independent human validation. This is a documented change from the proposal's planned student-collected, manually annotated receipt study. Independent human annotation review and household user testing remain incomplete. Damaged OCR, unknown products, weight quantities, complex columns, mixed currencies, and duplicate photos still require further work or user correction.
+
+The implementation, fixtures, tests, annotations, documentation, and tutorial were developed with AI assistance. Reported results come from executed code. Independent student authorship or personal validation is not claimed. Source provenance and the difference between implemented functionality, regression evidence, and unfinished evaluation are disclosed for review.
+
+---
+
+# Historical Progress Report — December 6, 2026
+
+The following preserves the earlier milestone; its statements describe that earlier stage.
+
+Project Progress Report
+Project: Food Tracker with Receipt Text Extraction and Grocery Search
+Team Member / Coordinator: Ziru Ma (ziruma2)
+Course: CS410 Fall 2026
+Date: December 6, 2026
+Tags: #project #progress #text-mining #information-retrieval #receipt-ocr #food-inventory
+Account Change Notice
+I can no longer access my previous TextData account, so I am posting this update through my new account. This report continues the project proposal submitted under “ziru ma” on October 11, 2026.
+Original proposal: https://textdata.org/submissions/6acc6887a8567d79c2f73ac0
+1. Progress Made So Far
+A working Python command-line prototype has been implemented for the receipt-text-to-inventory workflow.
+The prototype extracts item descriptions, quantities, and prices from receipt text while filtering common totals, taxes, payments, and discount lines. It ranks grocery-name suggestions using character 3–5 gram TF-IDF and cosine similarity against a catalog of 26 grocery items and their aliases. An exact-string-matching baseline uses the same catalog for comparison.
+The inventory is stored locally in SQLite. Users can preview suggestions before importing them, correct item names, enter use-by dates, search active inventory, sort items by date, and mark items as used or discarded. Expiration dates are entered manually rather than inferred from receipts.
+All 12 functional tests passed, covering parsing, matching, database persistence, corrections, date validation, search, and status changes. An end-to-end demonstration also successfully exercised the import, correction, search, and inventory-update workflow.
+Initial evaluation used 16 synthetic receipt-text fixtures: 8 development receipts and 8 separate test receipts. On the test set:
+- 28 of 29 labeled item lines were correctly extracted, with one false positive and one false negative.
+- Extraction precision and recall were both 96.6%.
+- Among the 28 correctly extracted items, TF-IDF’s top-ranked suggestion was correct for 28/28, compared with 3/28 for exact matching. These results are measured before applying the import similarity threshold.
+A separate search check used 20 authored queries over a synthetic inventory containing the 26 canonical catalog items. Mean Precision@5 was 0.25, and Recall@5 was 1.00. Each query had only 1–3 relevant items, giving an average maximum attainable Precision@5 of 0.25.
+These are preliminary checks on small, authored fixtures. They do not establish performance on real receipts or independently collected user queries.
+2. Remaining Tasks
+The next steps are to integrate receipt-image OCR, build a simple local web interface, and collect and annotate the 30 real receipts described in the original proposal.
+Further work includes improving multi-line receipt parsing, handling duplicate imports and unknown grocery items, evaluating more realistic inventory queries, and conducting user testing. Final deliverables will include a public code repository, installation and usage documentation, and a demonstration video.
+Image OCR, the web interface, and real-receipt evaluation have not yet been completed.
+3. Challenges and Issues
+Testing identified two concrete parsing failures: an item whose price appeared on a separate line was missed, and a service-fee line was incorrectly treated as a grocery item. Both failures remain documented in the evaluation.
+Abbreviated product descriptions can produce ambiguous matches, making user review and correction important. Similarity scores are not calibrated probabilities. The small synthetic dataset also limits conclusions about real-world reliability.
+The original-account access issue prevents editing the previous proposal directly. This report links back to that proposal to preserve continuity.
+Implementation Assistance
+The prototype, initial fixtures, and tests were developed with AI assistance. The reported results were obtained by running the implementation. The source package includes the code, labeled synthetic data, tests, detailed evaluation results, and a demonstration transcript. No real-receipt collection, user interviews, or independent student validation is claimed in this update.

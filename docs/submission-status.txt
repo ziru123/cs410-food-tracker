@@ -1,6 +1,8 @@
 CS410 FINAL PROJECT — STATUS AS OF DECEMBER 7, 2026
 
 Completed:
+- Final TextData update saved December 7 with verified code/video links, #report, account-continuity note, and the earlier milestone retained:
+  https://textdata.org/submissions/6b16150105a9aea9650a83b4
 - Public source repository: https://github.com/ziru123/cs410-food-tracker
 - All 47 files verified against a fresh public clone on December 7; all 29 tests passed from that clone.
 - Working command-line receipt-text prototype and SQLite inventory.
@@ -17,8 +19,8 @@ Not completed:
 - Independent human review of the AI visual annotations and the proposed household user study. Public scans are an explicit change of scope, not student-collected receipts.
 
 
-- Final TextData update containing those actual deliverable links and #report.
-- Confirmation that the course staff associate the replacement-account update with the original project and accept the late progress report.
+- Final Coursera honor-code acknowledgment and Submit action; the student must review the authorship/AI-use attestation.
+- Course staff confirmation that the replacement-account update is associated with the original proposal; the old account is inaccessible and the original proposal cannot be edited from the replacement account. Late-progress acceptance is also unconfirmed.
 
 Course locations verified earlier in this chat:
 Original proposal:

@@ -121,7 +121,7 @@ python3 ocr.py data/synthetic_receipt.png
 
 Repository: https://github.com/ziru123/cs410-food-tracker
 
-A fresh clone was checked on December 7, 2026: all 47 source-package files matched and all 29 functional tests passed. The tutorial video and captions are included in `presentation/`. The final Coursera assignment instructions allow a presentation file or video link in GitHub. TextData linking and the final Coursera submission remain separate steps.
+A fresh clone was checked on December 7, 2026: all 47 source-package files matched and all 29 functional tests passed. The tutorial video and captions are included in `presentation/`. The final Coursera assignment instructions allow a presentation file or video link in GitHub. The [replacement-account TextData report](https://textdata.org/submissions/6b16150105a9aea9650a83b4) now contains the verified links and account-continuity note. The original old-account proposal cannot be edited from the replacement account. The final Coursera acknowledgment/submission and course-staff account association remain outstanding.
 
 ## Course materials
 
